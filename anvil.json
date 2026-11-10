@@ -1,0 +1,10 @@
+{
+  "pipeline": "sdlc-default",
+  "project": "OntoBrain",
+  "blueprint": "python-service",
+  "metrics": {
+    "_comment": "Optional: Configure your application metrics endpoint and provider credentials here to connect your own metrics provider",
+    "endpoint": "",
+    "provider_key": ""
+  }
+}
