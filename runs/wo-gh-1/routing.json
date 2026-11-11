@@ -1,0 +1,92 @@
+{
+  "selected_reviewers": [
+    "reviewer-spec",
+    "reviewer-security",
+    "reviewer-tests",
+    "reviewer-architecture",
+    "reviewer-design"
+  ],
+  "routed_out": [
+    {
+      "reviewer": "reviewer-ux",
+      "reason": "Routed out: no UI surface"
+    }
+  ],
+  "selected_models": {
+    "reviewer-design": "review-balanced",
+    "reviewer-security": "review-strong",
+    "reviewer-tests": "review-balanced",
+    "reviewer-spec": "review-balanced",
+    "reviewer-architecture": "review-balanced"
+  },
+  "reason": "Medium risk: full panel at policy models; Security surface: reviewer-security at strong model",
+  "practices": {
+    "resolved": {
+      "intake": [],
+      "spec-writer": [],
+      "test-writer": [],
+      "builder": [],
+      "checks-gate": [],
+      "reviewer-spec": [],
+      "reviewer-security": [],
+      "reviewer-tests": [],
+      "reviewer-architecture": [],
+      "reviewer-design": [],
+      "reviewer-ux": [],
+      "approver": [],
+      "triage-human": [],
+      "deployer": [],
+      "observer": []
+    },
+    "excluded_topics": [],
+    "active_count": 0
+  },
+  "skills": {
+    "resolved": {
+      "intake": [],
+      "spec-writer": [
+        "architecture-fundamentals",
+        "spec-writing"
+      ],
+      "test-writer": [
+        "test-design"
+      ],
+      "builder": [
+        "architecture-fundamentals",
+        "implementation-craft",
+        "security-baseline"
+      ],
+      "checks-gate": [],
+      "reviewer-spec": [],
+      "reviewer-security": [
+        "security-baseline"
+      ],
+      "reviewer-tests": [
+        "test-design"
+      ],
+      "reviewer-architecture": [
+        "architecture-fundamentals"
+      ],
+      "reviewer-design": [],
+      "reviewer-ux": [],
+      "approver": [],
+      "triage-human": [],
+      "deployer": [],
+      "observer": []
+    },
+    "disabled": [],
+    "catalog_count": 13,
+    "signals": {
+      "surfaces": [
+        "api",
+        "content",
+        "data",
+        "security"
+      ],
+      "product_types": [],
+      "kinds": [
+        "feature"
+      ]
+    }
+  }
+}

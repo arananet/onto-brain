@@ -1,0 +1,17 @@
+ .openspec/specs/onto-brain/spec.md               | 154 +++++++++++--
+ runs/wo-gh-1/envelopes/intake.envelope.json      |  15 ++
+ runs/wo-gh-1/envelopes/spec-writer.envelope.json |  33 +++
+ runs/wo-gh-1/intake.output.md                    |   8 +
+ runs/wo-gh-1/intake.output.md.usage.json         |  36 +++
+ runs/wo-gh-1/intake.packet.md                    | 121 ++++++++++
+ runs/wo-gh-1/report.json                         | 281 +++++++++++++++++++++++
+ runs/wo-gh-1/report.md                           |  41 ++++
+ runs/wo-gh-1/routing.json                        |  92 ++++++++
+ runs/wo-gh-1/spec-writer.output.md               |  29 +++
+ runs/wo-gh-1/spec-writer.output.md.usage.json    |  36 +++
+ runs/wo-gh-1/spec-writer.packet.md               | 156 +++++++++++++
+ runs/wo-gh-1/swimlane.md                         |  16 ++
+ status/index.html                                |  39 +++-
+ status/usage.json                                | 232 +++++++++++++++++--
+ work_orders/wo-gh-1.json                         |  32 +++
+ 16 files changed, 1281 insertions(+), 40 deletions(-)

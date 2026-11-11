@@ -88,10 +88,43 @@ a:focus-visible, summary:focus-visible { outline:2px solid #FF5C00; outline-offs
 <main>
 <h1>ANVIL <span class="accent">run status</span></h1>
 <div class="muted mono">project: OntoBrain</div>
-<div class="snapshot">Snapshot generated from the run reports on disk at 2026-11-10 23:53:06 UTC. This page is a snapshot, not a live feed. Regenerate it with <span class="mono">anvil status-page &lt;project&gt;</span>.</div>
-<section class="usage-panel" aria-label="Project token consumption"><h2>Project token consumption</h2><p class="usage-note">Complete measurement · 0 of 0 agent calls measured · 0 recorded retries</p><dl class="usage-grid"><div><dt>Total tokens</dt><dd>0</dd></div><div><dt>Input tokens</dt><dd>0</dd></div><div><dt>Output tokens</dt><dd>0</dd></div><div><dt>Cached input</dt><dd>0</dd></div><div><dt>Cache creation</dt><dd>0</dd></div><div><dt>Reasoning tokens</dt><dd>0</dd></div></dl><p class="usage-note">No agent calls recorded yet.</p><details class="usage-details"><summary>Usage by model and station</summary><p class="usage-note">Cached input is part of input; reasoning is part of output. Each agent call is one station runtime invocation and may include multiple model/tool turns.</p></details></section>
+<div class="snapshot">Snapshot generated from the run reports on disk at 2026-11-11 00:00:42 UTC. This page is a snapshot, not a live feed. Regenerate it with <span class="mono">anvil status-page &lt;project&gt;</span>.</div>
+<section class="usage-panel" aria-label="Project token consumption"><h2>Project token consumption</h2><p class="usage-note">Complete measurement · 2 of 2 agent calls measured · 0 recorded retries</p><dl class="usage-grid"><div><dt>Total tokens</dt><dd>330,367</dd></div><div><dt>Input tokens</dt><dd>311,318</dd></div><div><dt>Output tokens</dt><dd>19,049</dd></div><div><dt>Cached input</dt><dd>240,793</dd></div><div><dt>Cache creation</dt><dd>70,505</dd></div><div><dt>Reasoning tokens</dt><dd>0</dd></div></dl><p class="usage-note">Reported totals include retries and failed calls with usage evidence.</p><details class="usage-details"><summary>Usage by model and station</summary><div class="table-container"><table><thead><tr><th>Model</th><th>Tokens</th><th>Calls measured</th></tr></thead><tbody><tr><td>claude-sonnet-5-5</td><td>39,327</td><td>1/1</td></tr><tr><td>claude-opus-5-5</td><td>291,040</td><td>1/1</td></tr></tbody></table></div><div class="table-container"><table><thead><tr><th>Station</th><th>Tokens</th><th>Calls measured</th></tr></thead><tbody><tr><td>intake</td><td>39,327</td><td>1/1</td></tr><tr><td>spec-writer</td><td>291,040</td><td>1/1</td></tr></tbody></table></div><p class="usage-note">Cached input is part of input; reasoning is part of output. Each agent call is one station runtime invocation and may include multiple model/tool turns.</p></details></section>
 <p class="usage-note"><a href="usage.json">Download usage summary (JSON)</a></p>
-<div class="run">No readable run reports found under runs/.</div>
+<section class="lifecycle-board">
+<h2 class="board-title">Lifecycle Board</h2>
+<div class="board-description">Stage progression for each work order. Stages: SPEC → BUILD → REVIEW → APPROVED → MERGED.</div>
+<div class="board-row">
+<div class="board-row-header">
+<h3 class="board-wo-id"><a href="#wo-gh-1-detail" class="board-wo-id">wo-gh-1</a></h3>
+<div class="board-wo-title">Build OntoBrain v1: ontology curated graph memory for agents</div>
+</div>
+<div class="board-stages">
+<span class="board-stage stage-reached stage-current">SPEC</span>
+<span class="board-stage">BUILD</span>
+<span class="board-stage">REVIEW</span>
+<span class="board-stage">APPROVED</span>
+<span class="board-stage">MERGED</span>
+</div>
+<div class="board-badge needs-human">NEEDS HUMAN</div>
+</div>
+</section>
+<section class="run" id="wo-gh-1-detail">
+<h2>wo-gh-1</h2>
+<div>Build OntoBrain v1: ontology curated graph memory for agents</div>
+<div class="meta"><span>pipeline: <b>sdlc-default</b></span><span>verdict: <b><span class="status st-failed">budget_exceeded</span></b></span><span>human review required: <b>True</b></span><span>deployment: <b>-</b></span><span>loopbacks: <b>0</b></span></div>
+<div class="decision"><div><span class='mono muted'>approver:</span> The pipeline has no approver step, so no reviews were aggregated into a verdict.</div><div><span class='mono muted'>human gate:</span> No approver verdict was produced by this pipeline, and the work order carries the risk hint &#x27;secrets&#x27;, so a human is required.</div></div>
+<section class="usage-panel" aria-label="Run token consumption"><h2>Run token consumption</h2><p class="usage-note">Complete measurement · 2 of 2 agent calls measured · 0 recorded retries</p><dl class="usage-grid"><div><dt>Total tokens</dt><dd>330,367</dd></div><div><dt>Input tokens</dt><dd>311,318</dd></div><div><dt>Output tokens</dt><dd>19,049</dd></div><div><dt>Cached input</dt><dd>240,793</dd></div><div><dt>Cache creation</dt><dd>70,505</dd></div><div><dt>Reasoning tokens</dt><dd>0</dd></div></dl><p class="usage-note">Reported totals include retries and failed calls with usage evidence.</p><details class="usage-details"><summary>Usage by model and station</summary><div class="table-container"><table><thead><tr><th>Model</th><th>Tokens</th><th>Calls measured</th></tr></thead><tbody><tr><td>claude-sonnet-5-5</td><td>39,327</td><td>1/1</td></tr><tr><td>claude-opus-5-5</td><td>291,040</td><td>1/1</td></tr></tbody></table></div><div class="table-container"><table><thead><tr><th>Station</th><th>Tokens</th><th>Calls measured</th></tr></thead><tbody><tr><td>intake</td><td>39,327</td><td>1/1</td></tr><tr><td>spec-writer</td><td>291,040</td><td>1/1</td></tr></tbody></table></div><p class="usage-note">Cached input is part of input; reasoning is part of output. Each agent call is one station runtime invocation and may include multiple model/tool turns.</p></details></section>
+<p class="usage-note">Run threshold: 250,000 tokens; agent-call limit: 16. Checked between calls; a running call may exceed the threshold.</p>
+<p class="usage-note">Stopped before test-writer: Run token threshold reached (checked between calls)</p>
+<div class="table-container">
+<table><thead><tr><th>Station</th><th>Status</th><th>Duration ms</th><th>Cost</th><th>Artifacts</th></tr></thead><tbody>
+<tr><td class='mono'>intake<div class='muted'>model: claude-sonnet-5-5</div><details class="usage-details"><summary>39,327 tokens</summary><dl class="usage-grid"><div><dt>Total tokens</dt><dd>39,327</dd></div><div><dt>Input tokens</dt><dd>38,854</dd></div><div><dt>Output tokens</dt><dd>473</dd></div><div><dt>Cached input</dt><dd>18,809</dd></div><div><dt>Cache creation</dt><dd>20,041</dd></div><div><dt>Reasoning tokens</dt><dd>0</dd></div></dl><p class="usage-note">Initial packet estimate: 2,409 tokens. This is not runtime consumption.</p><div class="usage-attempt"><b>Attempt 1</b> · succeeded · claude · 2 runtime turns<dl class="usage-grid"><div><dt>Total tokens</dt><dd>39,327</dd></div><div><dt>Input tokens</dt><dd>38,854</dd></div><div><dt>Output tokens</dt><dd>473</dd></div><div><dt>Cached input</dt><dd>18,809</dd></div><div><dt>Cache creation</dt><dd>20,041</dd></div><div><dt>Reasoning tokens</dt><dd>0</dd></div></dl><p class="usage-note">Runtime cost estimate: $0.05672139999999999 (not an invoice)</p></div></details></td><td><span class="status st-ok">executed</span></td><td>6977.084</td><td>null</td><td class='artifacts'>runs/wo-gh-1/intake.output.md</td></tr>
+<tr><td class='mono'>spec-writer<div class='muted'>model: claude-opus-5-5</div><details class="usage-details"><summary>291,040 tokens</summary><dl class="usage-grid"><div><dt>Total tokens</dt><dd>291,040</dd></div><div><dt>Input tokens</dt><dd>272,464</dd></div><div><dt>Output tokens</dt><dd>18,576</dd></div><div><dt>Cached input</dt><dd>221,984</dd></div><div><dt>Cache creation</dt><dd>50,464</dd></div><div><dt>Reasoning tokens</dt><dd>0</dd></div></dl><p class="usage-note">Initial packet estimate: 3,755 tokens. This is not runtime consumption.</p><div class="usage-attempt"><b>Attempt 1</b> · succeeded · claude · 8 runtime turns<dl class="usage-grid"><div><dt>Total tokens</dt><dd>291,040</dd></div><div><dt>Input tokens</dt><dd>272,464</dd></div><div><dt>Output tokens</dt><dd>18,576</dd></div><div><dt>Cached input</dt><dd>221,984</dd></div><div><dt>Cache creation</dt><dd>50,464</dd></div><div><dt>Reasoning tokens</dt><dd>0</dd></div></dl><p class="usage-note">Runtime cost estimate: $0.6683007999999999 (not an invoice)</p></div></details></td><td><span class="status st-ok">executed</span></td><td>192153.2</td><td>null</td><td class='artifacts'>runs/wo-gh-1/spec-writer.output.md</td></tr>
+<tr><td class='mono'>test-writer</td><td><span class="status st-failed">budget_exceeded</span></td><td>0</td><td>null</td><td class='artifacts'>-</td></tr>
+</tbody></table>
+</div>
+</section>
 <footer>Generated by ANVIL from run reports. Missing token usage stays unknown. Cost is null without reported usage and sourced prices; runtime cost estimates are labeled separately.
 </footer>
 </main></body></html>
