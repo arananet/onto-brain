@@ -97,6 +97,8 @@ jobs:
 
       - name: Run the ANVIL sdlc-default line in execute mode
         id: line
+        env:
+          CF_AIG_TOKEN: ${{ secrets.CF_AIG_TOKEN }}
         run: |
           PYTHONPATH=.anvil-factory python3 -m anvil.cli run . \
             --pipeline .anvil-factory/pipelines/sdlc-default.json \
