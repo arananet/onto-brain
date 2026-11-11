@@ -119,13 +119,12 @@ GitHub issue: https://github.com/arananet/onto-brain/issues/1
 
 - intake: executed
 - spec-writer: executed
-- test-writer: failed
-- builder: failed
-- checks-gate: failed
-- loopback: loopback
-- reviewer-spec: skipped
-- reviewer-security: skipped
-- reviewer-tests: skipped
+- test-writer: executed
+- builder: executed
+- checks-gate: passed
+- reviewer-spec: executed
+- reviewer-security: executed
+- reviewer-tests: executed
 
 ## Run context
 
@@ -135,6 +134,10 @@ Read the upstream work before you start; it is the input your station builds on.
 - Output of intake: runs/wo-gh-1/intake.output.md
 - Output of spec-writer: runs/wo-gh-1/spec-writer.output.md
 - Output of test-writer: runs/wo-gh-1/test-writer.output.md
+- Output of builder: runs/wo-gh-1/builder.output.md
+- Output of reviewer-spec: runs/wo-gh-1/reviewer-spec.output.md
+- Output of reviewer-security: runs/wo-gh-1/reviewer-security.output.md
+- Output of reviewer-tests: runs/wo-gh-1/reviewer-tests.output.md
 
 ## Output contract
 

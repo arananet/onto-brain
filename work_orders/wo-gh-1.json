@@ -17,7 +17,8 @@
   "surfaces": [
     "api",
     "data",
-    "security"
+    "security",
+    "content"
   ],
   "required_literals": [
     "S1",

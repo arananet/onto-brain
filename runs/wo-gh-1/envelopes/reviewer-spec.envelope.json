@@ -3,8 +3,42 @@
   "from_station": "reviewer-spec",
   "to_station": "reviewer-security",
   "work_order_id": "wo-gh-1",
-  "artifact_path": "runs/wo-gh-1/reviewer-spec.packet.md",
-  "status": "skipped",
-  "created_at": "2026-11-11T02:36:20.766881+00:00",
-  "configured_model": "claude-sonnet-5-5"
+  "artifact_path": "runs/wo-gh-1/reviewer-spec.output.md",
+  "status": "executed",
+  "created_at": "2026-11-11T04:28:51.556996+00:00",
+  "usage": {
+    "input_tokens": 62542,
+    "output_tokens": 1086,
+    "cached_input_tokens": 40500,
+    "cache_creation_input_tokens": 22036,
+    "reasoning_tokens": 0,
+    "total_tokens": 63628,
+    "input_tokens_includes_cache": true
+  },
+  "tokens": {
+    "input_tokens": 62542,
+    "output_tokens": 1086,
+    "cached_input_tokens": 40500,
+    "cache_creation_input_tokens": 22036,
+    "reasoning_tokens": 0,
+    "total_tokens": 63628,
+    "input_tokens_includes_cache": true
+  },
+  "review": {
+    "station": "reviewer-spec",
+    "verdict": "pass",
+    "findings": [
+      "Offline suite re-run by the reviewer: Ran 83 tests, OK, no network or token needed. Modules map one per responsibility under src/onto_brain with mirrored tests (R8).",
+      "R1 to R7 clauses are implemented and covered by tests that import the real library and server code; the seed has 13 facts, close to the stated 12.",
+      "S5 is honestly reported as NOT RUN: CF_AIG_TOKEN was unset, no probe was sent, and the pinned model @cf/meta/llama-3.1-8b-instruct was reported with no substitution. This is an acceptable outcome under the S5 honesty rule.",
+      "No em dash or en dash characters found in src, tests, data or the builder report. Only tests/test_spec_supplement.py is new under tests/, and no base file under tests/ was modified.",
+      "Minor notes, not blocking: the Content-Type adds a charset parameter, and 500 INTERNAL_ERROR is an extra error code beyond R4."
+    ]
+  },
+  "configured_model": "claude-sonnet-5-5",
+  "executor": {
+    "kind": "command",
+    "detail": "python3"
+  },
+  "executed_model": "claude-sonnet-5-5"
 }

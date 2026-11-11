@@ -4,25 +4,31 @@
   "to_station": "reviewer-spec",
   "work_order_id": "wo-gh-1",
   "artifact_path": "runs/wo-gh-1/checks-gate.pre-review.output.md",
-  "status": "failed",
-  "created_at": "2026-11-11T02:36:20.766233+00:00",
+  "status": "passed",
+  "created_at": "2026-11-11T04:28:23.386296+00:00",
   "phase": "pre-review",
-  "commands": [],
-  "exit_codes": [],
+  "commands": [
+    "PYTHONPATH=src:. python3 -m unittest discover -s tests"
+  ],
+  "exit_codes": [
+    0
+  ],
   "protected_paths": [
     "tests/",
     "anvil.json"
   ],
   "protected_path_verdict": "pass",
   "protected_path_findings": [],
-  "observed_additions": [],
+  "observed_additions": [
+    "Protected path addition (observed): tests/test_spec_supplement.py (matches tests/)"
+  ],
   "basis": "builder_delta (attempt 1)",
-  "gate_verdict": "fail",
+  "gate_verdict": "pass",
   "artifact_validation": {
-    "passed": false,
+    "passed": true,
     "report": "runs/wo-gh-1/builder.output.md",
-    "observed": "missing",
-    "report_source": "none",
+    "observed": "present",
+    "report_source": "station",
     "required_literals": [
       "S1",
       "S2",
@@ -32,26 +38,8 @@
       "S6",
       "tests"
     ],
-    "missing_literals": [
-      "S1",
-      "S2",
-      "S3",
-      "S4",
-      "S5",
-      "S6",
-      "tests"
-    ],
-    "findings": [
-      "Builder report artifact runs/wo-gh-1/builder.output.md is missing.",
-      "Required literal not found in full in the builder report: S1",
-      "Required literal not found in full in the builder report: S2",
-      "Required literal not found in full in the builder report: S3",
-      "Required literal not found in full in the builder report: S4",
-      "Required literal not found in full in the builder report: S5",
-      "Required literal not found in full in the builder report: S6",
-      "Required literal not found in full in the builder report: tests"
-    ]
+    "missing_literals": [],
+    "findings": []
   },
-  "output": "## Artifact validation\n\n- builder report: runs/wo-gh-1/builder.output.md\n- observed: missing\n- report source: none\n- required literals declared: 7\n  - MISSING: S1\n  - MISSING: S2\n  - MISSING: S3\n  - MISSING: S4\n  - MISSING: S5\n  - MISSING: S6\n  - MISSING: tests\n- result: fail\n- finding: Builder report artifact runs/wo-gh-1/builder.output.md is missing.\n- finding: Required literal not found in full in the builder report: S1\n- finding: Required literal not found in full in the builder report: S2\n- finding: Required literal not found in full in the builder report: S3\n- finding: Required literal not found in full in the builder report: S4\n- finding: Required literal not found in full in the builder report: S5\n- finding: Required literal not found in full in the builder report: S6\n- finding: Required literal not found in full in the builder report: tests\n",
   "configured_model": "claude-sonnet-5-5"
 }

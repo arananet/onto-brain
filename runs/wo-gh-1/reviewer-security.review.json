@@ -1,0 +1,12 @@
+{
+  "station": "reviewer-security",
+  "verdict": "pass",
+  "findings": [
+    "No secret in the tree or run artifacts: CF_AIG_TOKEN is read from the environment at call time in extraction.py, sent only in the cf-aig-authorization header, and redacted from error bodies, raw output and exception text before they reach a memory record. S5 is honestly reported NOT RUN with no request sent.",
+    "Low: the HTTP API has no authentication or authorization on POST /contribute/* or the GET endpoints. The default bind is 127.0.0.1, which is acceptable for v1, but --host can expose it unauthenticated, and contributor is a self-declared string. Document that the server must stay loopback only or sit behind an authenticating proxy; add a token check in a follow on.",
+    "Low: ONTOBRAIN_GATEWAY_BASE and ANTHROPIC_BASE_URL are not checked for an https scheme before urllib.request.urlopen, which also accepts file: and plain http. The value comes from the operator environment, not a request, so it is not remotely exploitable, but a misconfigured http base would send the bearer token in clear text. Consider requiring https.",
+    "Input handling is sound: request bodies are capped at 1 MiB, JSON type-checked and rejected with 400 rather than repaired, query parameters are required and parsed with parse_qs, and no path, shell or SQL is built from request data. Entity names are only used as store keys, and the store path comes from the CLI or env, not from a request.",
+    "Model output is treated as untrusted: it is parsed as JSON, non-conforming items are dropped and counted, and surviving candidates go through the same ontology validation as explicit triples. Failures return zero candidates, so they fail closed.",
+    "Errors do not leak internals: the generic handler logs only the exception type to stderr and returns a fixed INTERNAL_ERROR body. The code adds no dependencies, and the store write uses a temp file via os.fdopen."
+  ]
+}

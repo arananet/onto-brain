@@ -3,8 +3,43 @@
   "from_station": "reviewer-tests",
   "to_station": "reviewer-architecture",
   "work_order_id": "wo-gh-1",
-  "artifact_path": "runs/wo-gh-1/reviewer-tests.packet.md",
-  "status": "skipped",
-  "created_at": "2026-11-11T02:36:20.767802+00:00",
-  "configured_model": "claude-sonnet-5-5"
+  "artifact_path": "runs/wo-gh-1/reviewer-tests.output.md",
+  "status": "executed",
+  "created_at": "2026-11-11T04:29:40.133307+00:00",
+  "usage": {
+    "input_tokens": 88296,
+    "output_tokens": 1360,
+    "cached_input_tokens": 77337,
+    "cache_creation_input_tokens": 10951,
+    "reasoning_tokens": 0,
+    "total_tokens": 89656,
+    "input_tokens_includes_cache": true
+  },
+  "tokens": {
+    "input_tokens": 88296,
+    "output_tokens": 1360,
+    "cached_input_tokens": 77337,
+    "cache_creation_input_tokens": 10951,
+    "reasoning_tokens": 0,
+    "total_tokens": 89656,
+    "input_tokens_includes_cache": true
+  },
+  "review": {
+    "station": "reviewer-tests",
+    "verdict": "pass",
+    "findings": [
+      "Project check reproduces on the final tree: 'Ran 83 tests in 17.578s' then OK, matching the builder report line (83 tests).",
+      "Scenarios S1 to S4, S6, S7 and S8 map to tests in test_ontology, test_curation, test_queries, test_seed, test_server, test_extraction, test_layout and test_spec_supplement. The tests import and exercise the real library and server code and use the local stub gateway and fake extractor, so they are not facades.",
+      "Test files already in the base ref are unmodified. The git diff against HEAD for tests/ is empty and the only new tracked-candidate file is tests/test_spec_supplement.py, which satisfies the guardrail.",
+      "S5 is honestly reported as NOT RUN with no probe sent because CF_AIG_TOKEN is missing. The pinned model id @cf/meta/llama-3.1-8b-instruct is stated and no model was substituted. tests/live_s5_check.py exists but is correctly excluded from offline discovery. This is an acceptable outcome under the S5 honesty rule.",
+      "No en dash or em dash found in tests, src, data or the builder report.",
+      "Minor: the red-before-green run on the new tests was not independently verified by this review, and the builder report does not record it. This is not blocking."
+    ]
+  },
+  "configured_model": "claude-sonnet-5-5",
+  "executor": {
+    "kind": "command",
+    "detail": "python3"
+  },
+  "executed_model": "claude-sonnet-5-5"
 }

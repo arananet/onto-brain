@@ -115,21 +115,25 @@ GitHub issue: https://github.com/arananet/onto-brain/issues/1
 
 - intake: executed
 - spec-writer: executed
-- test-writer: failed
-- builder: failed
-- checks-gate: failed
-- loopback: loopback
-- reviewer-spec: skipped
-- reviewer-security: skipped
+- test-writer: executed
+- builder: executed
+- checks-gate: passed
+- reviewer-spec: executed
+- reviewer-security: executed
 
 ## Run context
 
 Read the upstream work before you start; it is the input your station builds on.
+The checks gate runs the project checks listed here; run them yourself before you hand off.
 
 - Spec for this order: .openspec/specs/onto-brain/spec.md
 - Output of intake: runs/wo-gh-1/intake.output.md
 - Output of spec-writer: runs/wo-gh-1/spec-writer.output.md
 - Output of test-writer: runs/wo-gh-1/test-writer.output.md
+- Output of builder: runs/wo-gh-1/builder.output.md
+- Output of reviewer-spec: runs/wo-gh-1/reviewer-spec.output.md
+- Output of reviewer-security: runs/wo-gh-1/reviewer-security.output.md
+- Project check: `PYTHONPATH=src:. python3 -m unittest discover -s tests`
 
 ## Output contract
 

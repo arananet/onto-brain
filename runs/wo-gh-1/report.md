@@ -11,7 +11,7 @@ Outcome: accepted
 
 Risk: high
 
-Surfaces: api, data, security
+Surfaces: api, data, security, content
 
 ## Routing
 
@@ -31,23 +31,18 @@ Surfaces: api, data, security
 
 Verdict: budget_exceeded
 
-No reviews were produced in this run, so the verdict is no_reviews; standing project reviews are never counted. (Counted 0 reviews, expected 5.)
+The pipeline has no approver step, so no reviews were aggregated into a verdict.
 
 ## Steps
 
 - intake: executed
 - spec-writer: executed
-- test-writer: failed
-- builder: failed
-- checks-gate: failed
-- loopback: loopback
-- reviewer-spec: skipped
-- reviewer-security: skipped
-- reviewer-tests: skipped
-- reviewer-architecture: skipped
-- reviewer-design: skipped
-- reviewer-ux: skipped
-- approver: completed
-- triage-human: completed
-- deployer: budget_exceeded
+- test-writer: executed
+- builder: executed
+- checks-gate: passed
+- reviewer-spec: executed
+- reviewer-security: executed
+- reviewer-tests: executed
+- reviewer-architecture: executed
+- reviewer-design: budget_exceeded
 
