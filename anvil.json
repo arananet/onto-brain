@@ -2,6 +2,9 @@
   "pipeline": "sdlc-default",
   "project": "OntoBrain",
   "blueprint": "python-service",
+  "checks": [
+    "PYTHONPATH=src:. python3 -m unittest discover -s tests"
+  ],
   "metrics": {
     "_comment": "Optional: Configure your application metrics endpoint and provider credentials here to connect your own metrics provider",
     "endpoint": "",
