@@ -1,0 +1,13 @@
+{
+  "station": "reviewer-architecture",
+  "verdict": "pass",
+  "findings": [
+    "Layout matches R8: one module per responsibility under src/onto_brain (ontology, store, curation, extraction, queries, seed, server), tests mirror them, data files sit in data/ at the repo root.",
+    "Dependencies point one way: ontology and store are leaves, curation depends on store only, seed on curation, queries on store, and server is the only edge that imports everything. Extraction does not import curation or store.",
+    "Python standard library only in source; no database, framework or MCP. The store is a single JSON file with locking and atomic replace via tempfile.",
+    "Input is validated at the boundary (check_triple, ontology load fails closed) and trusted data goes inward. Violations are quarantined without mutating nodes or edges.",
+    "Minor: brain/decisions does not exist, so there is no accepted decision record to check against. The pinned model being deprecated (S5 NOT RUN) is a choice the owner should record as a decision when a new model is pinned.",
+    "Minor: the pinned model id lives in both extraction.py DEFAULT_MODEL and tests/live_s5_check.py, a second copy of one fact. Acceptable now, but it should be consolidated when the model is re-pinned.",
+    "No em or en dash found in src, data or tests."
+  ]
+}

@@ -1,0 +1,11 @@
+{
+  "station": "reviewer-spec",
+  "verdict": "pass",
+  "findings": [
+    "R1 to R8 are implemented as modules under src/onto_brain with data/ontology.json and data/seed.json at the repo root; the offline suite passes on re-run (Ran 90 tests, OK), so S1 to S4, S6 and the offline S5 harness branches are satisfied.",
+    "R5/S5: the builder report shows a real live probe (HTTP 403 error code 1010, then 410 model deprecated), names the pinned model @cf/meta/llama-3.1-8b-instruct, substitutes no other model and does not claim S5 passed. NOT RUN with probe evidence is an acceptable outcome under the honesty rule.",
+    "The User-Agent fix in extraction.py is small and serves R5. Its new test tests/test_extraction_user_agent.py is a new file that exercises the real WorkersAIExtractor against the stub gateway. No base-ref test was modified.",
+    "No U+2013 or U+2014 characters were found in src, tests, data or the builder report. The report carries the scenario table, the verbatim Ran line and the S5 probe status, model id and body excerpt.",
+    "Open item for the owner, not an implementation defect: the pinned model is deprecated upstream (410), so the live S5 needs a new pin in the spec, DEFAULT_MODEL and tests/live_s5_check.py."
+  ]
+}

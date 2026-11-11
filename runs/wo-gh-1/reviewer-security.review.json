@@ -1,0 +1,11 @@
+{
+  "station": "reviewer-security",
+  "verdict": "pass",
+  "findings": [
+    "Secrets: CF_AIG_TOKEN is read from the environment at call time in extraction.py and sent only in the cf-aig-authorization header. It is redacted from error bodies, exception text and raw model output before they reach a memory record. A grep of the tree and run artifacts found no token value.",
+    "Input validation: the server caps the body at MAX_BODY_BYTES and rejects a bad Content-Length, non UTF-8 bytes, invalid JSON and non-object bodies with a 400 and a machine readable code. The store is a single JSON file, so no query or shell sink exists. Model output is parsed with json.loads and must be a list of non-empty strings for every candidate key. Anything else is dropped or recorded as NON_JSON_OUTPUT, and it passes through the R3 curation path before any graph write.",
+    "Attack surface: the server binds 127.0.0.1 by default and has no authentication, which matches the v1 spec. Anyone who passes --host 0.0.0.0 would expose unauthenticated write endpoints. Document this in the README as a low severity item.",
+    "Low severity hardening: urllib follows redirects and forwards custom headers, so a redirecting gateway base could carry cf-aig-authorization to another host. The base is operator controlled, so this is acceptable for v1. Consider restricting the base to https and disabling redirects in a follow on.",
+    "Supply chain: standard library only, no new dependency, no remote code fetched or executed. Failure handling fails closed: extraction errors yield zero candidates, and error responses carry no stack traces."
+  ]
+}

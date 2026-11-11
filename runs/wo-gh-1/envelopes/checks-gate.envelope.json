@@ -1,0 +1,46 @@
+{
+  "schema": "anvil/envelope@1",
+  "from_station": "checks-gate",
+  "to_station": "reviewer-spec",
+  "work_order_id": "wo-gh-1",
+  "artifact_path": "runs/wo-gh-1/checks-gate.pre-review.output.md",
+  "status": "passed",
+  "created_at": "2026-11-11T04:42:36.299615+00:00",
+  "phase": "pre-review",
+  "commands": [
+    "PYTHONPATH=src:. python3 -m unittest discover -s tests"
+  ],
+  "exit_codes": [
+    0
+  ],
+  "protected_paths": [
+    "tests/",
+    "anvil.json"
+  ],
+  "protected_path_verdict": "pass",
+  "protected_path_findings": [],
+  "observed_additions": [
+    "Protected path addition (observed): tests/__pycache__/test_extraction_user_agent.cpython-312.pyc (matches tests/)",
+    "Protected path addition (observed): tests/test_extraction_user_agent.py (matches tests/)"
+  ],
+  "basis": "builder_delta (attempt 1)",
+  "gate_verdict": "pass",
+  "artifact_validation": {
+    "passed": true,
+    "report": "runs/wo-gh-1/builder.output.md",
+    "observed": "present",
+    "report_source": "station",
+    "required_literals": [
+      "S1",
+      "S2",
+      "S3",
+      "S4",
+      "S5",
+      "S6",
+      "tests"
+    ],
+    "missing_literals": [],
+    "findings": []
+  },
+  "configured_model": "claude-sonnet-5-5"
+}

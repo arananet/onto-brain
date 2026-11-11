@@ -1,0 +1,13 @@
+{
+  "work_order_id": "wo-gh-1",
+  "issue": 1,
+  "decision": "approved",
+  "decided_by": "owner (Eduardo Arana)",
+  "decided_at": "2026-11-10",
+  "basis": "Line verdict approved, run 42960079130 (report run_id 52ca8da17d174e49b02b59446cab4178): checks gate green inside the line (90 of 90 tests OK), counted reviews 5 of 5 all pass (reviewer-spec, reviewer-security, reviewer-tests, reviewer-architecture on claude-sonnet-5-5; reviewer-design on openai/gpt-6.1-sol, honestly scoped pass with no visual surface). Human gate held only by the 'secrets' risk hint. Open item disclosed to the owner before approval: scenario S5 (live extraction) NOT RUN, because the pinned model @cf/meta/llama-3.1-8b-instruct was deprecated upstream on 2026-05-30 and answers 410, and the protected probe script tests/live_s5_check.py sends the default urllib User-Agent, which the gateway edge rejects with 403 error 1010. S5 is carried to a follow-on work order.",
+  "scope_approved": [
+    "merge anvil/run-onto-brain into main",
+    "close issue 1 as completed",
+    "file the S5 follow-on order wo-gh-2 (stage only, no run fired)"
+  ]
+}

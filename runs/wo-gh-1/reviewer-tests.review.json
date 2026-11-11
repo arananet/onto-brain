@@ -1,0 +1,13 @@
+{
+  "station": "reviewer-tests",
+  "verdict": "pass",
+  "findings": [
+    "Project check reproduces on the final tree: 'Ran 90 tests in 23.701s' followed by OK, with no network and no token needed.",
+    "Tests exercise the real library and server through ob_helpers.need() and a local stub gateway. They are not facades, and no existing base-ref test file is modified (git status shows only two new test files).",
+    "New tests/test_extraction_user_agent.py (R5) asserts the real WorkersAIExtractor sends a non-urllib User-Agent that does not contain the token. It would fail without the extraction.py change.",
+    "New tests/test_s5_harness.py covers the S5 probe branches offline: 200 with the pinned model and per-triple outcomes, model override not substituted, token echo not leaked, missing base, connection failure, and 500 stopping before extraction.",
+    "Scenarios S1 to S4 and S6 are each mapped to named tests, and the builder scenario table matches them.",
+    "S5 is honestly reported NOT RUN with real probe evidence (403 error code 1010, then 410 for the deprecated pinned model). Offline harness coverage is correctly not counted as the live S5.",
+    "No en or em dash characters were found in src, tests or data."
+  ]
+}

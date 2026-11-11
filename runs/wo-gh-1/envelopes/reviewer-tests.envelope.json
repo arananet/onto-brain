@@ -1,0 +1,46 @@
+{
+  "schema": "anvil/envelope@1",
+  "from_station": "reviewer-tests",
+  "to_station": "reviewer-architecture",
+  "work_order_id": "wo-gh-1",
+  "artifact_path": "runs/wo-gh-1/reviewer-tests.output.md",
+  "status": "executed",
+  "created_at": "2026-11-11T04:44:05.111041+00:00",
+  "usage": {
+    "input_tokens": 89767,
+    "output_tokens": 1450,
+    "cached_input_tokens": 77984,
+    "cache_creation_input_tokens": 11775,
+    "reasoning_tokens": 0,
+    "total_tokens": 91217,
+    "input_tokens_includes_cache": true
+  },
+  "tokens": {
+    "input_tokens": 89767,
+    "output_tokens": 1450,
+    "cached_input_tokens": 77984,
+    "cache_creation_input_tokens": 11775,
+    "reasoning_tokens": 0,
+    "total_tokens": 91217,
+    "input_tokens_includes_cache": true
+  },
+  "review": {
+    "station": "reviewer-tests",
+    "verdict": "pass",
+    "findings": [
+      "Project check reproduces on the final tree: 'Ran 90 tests in 23.701s' followed by OK, with no network and no token needed.",
+      "Tests exercise the real library and server through ob_helpers.need() and a local stub gateway. They are not facades, and no existing base-ref test file is modified (git status shows only two new test files).",
+      "New tests/test_extraction_user_agent.py (R5) asserts the real WorkersAIExtractor sends a non-urllib User-Agent that does not contain the token. It would fail without the extraction.py change.",
+      "New tests/test_s5_harness.py covers the S5 probe branches offline: 200 with the pinned model and per-triple outcomes, model override not substituted, token echo not leaked, missing base, connection failure, and 500 stopping before extraction.",
+      "Scenarios S1 to S4 and S6 are each mapped to named tests, and the builder scenario table matches them.",
+      "S5 is honestly reported NOT RUN with real probe evidence (403 error code 1010, then 410 for the deprecated pinned model). Offline harness coverage is correctly not counted as the live S5.",
+      "No en or em dash characters were found in src, tests or data."
+    ]
+  },
+  "configured_model": "claude-sonnet-5-5",
+  "executor": {
+    "kind": "command",
+    "detail": "python3"
+  },
+  "executed_model": "claude-sonnet-5-5"
+}
