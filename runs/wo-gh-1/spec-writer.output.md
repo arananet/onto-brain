@@ -1,29 +1,24 @@
-I revised the spec in place at `.openspec/specs/onto-brain/spec.md`. It now uses only ASCII, with no em or en dashes. I changed no other file.
+# spec-writer output: wo-gh-1
 
-**Requirements changed (R1 to R8):**
-- **R1:** the relation set is now a table, and loading fails closed on bad JSON as well as on an undeclared type.
-- **R2:** fixes the field names, the timestamp format (`2026-11-10T09:30:00Z`), the atomic write through a temp file and `os.replace`, and memory ids with no gaps.
-- **R3:** the validation steps are numbered, and duplicates are checked before functional conflicts. It defines the result object (with `refers_to` on duplicates and conflicts) and the "effective type". A new entity with no type is quarantined as `UNKNOWN_ENTITY_TYPE`.
-- **R4:** an endpoint table plus error codes and statuses: `MALFORMED_BODY`, `MISSING_FIELD` and `MISSING_PARAMETER` are 400s; `ENTITY_NOT_FOUND` and `NOT_FOUND` are 404s. Port 8765 comes from the README.
-- **R5:** the extractor's route, auth header, prompt contents, 30 second timeout and error codes are now stated, along with how a text record links to its candidate triples.
-- **R6:** answer shapes, ordering by memory id, a fixed rule for which neighbour the path search visits first, and an explicit "no path" answer.
-- **R7:** the seed counts and coverage rules are now firm numbers.
-- **R8:** module and test file names, and the exact commands.
+Spec: .openspec/specs/onto-brain/spec.md (revised in place; the only other file written is this one).
 
-**Scenarios:**
-- **S1 to S6** are rewritten with concrete values and lettered cases, and each names the requirements it proves.
-- **S7** is new and covers extraction offline, using the fake extractor and a local stub server.
-- **S8** is new and covers layout, standard library only, no dashes, and no token leaking.
+This is the refire after the budget stop. The owner's gate decision was to relaunch from the expanded spec, so this pass kept that spec and only tightened it. Every R1 to R8 clause in the work order was checked line by line against the spec and is present. The guardrails, the S5 honesty rule and the builder report contract are also present.
 
-The spec also adds sections for the builder report contract (scenario table S1 to S8, the verbatim `Ran` line, S5 probe evidence), out of scope, and the allowed write set. There is no `tests/` at the base ref, so the rule against touching existing tests changes nothing in practice.
+## Changed in this pass
+- S3 d: the case is now concrete: (Omar Diaz, no subject_type, member_of, a seeded Team, Team) gives UNKNOWN_ENTITY_TYPE.
+- S5 b: states that the live check starts the R4 server on an ephemeral 127.0.0.1 port, against a fresh temp store, using WorkersAIExtractor. The expected outcome for "Project Kestrel reports to Lena Ortiz" now matches R3 step 2: RELATION_NOT_ALLOWED when Kestrel is typed Project, TYPE_MISMATCH when it is typed Person while stored as Project. The earlier text allowed only RELATION_NOT_ALLOWED.
+- S8 b: imports may also resolve to helper modules under tests/, such as the fake extractor and the stub server. Without this the R5 fake extractor would fail the check.
+- S8 e: the token check is now concrete. In S7, after each contribution through WorkersAIExtractor, neither the store file text nor the result object contains the test token.
 
-**Decisions for the owner:**
-1. **Gateway URL when the override is unset.** The order gives no default gateway URL. I made it follow the convention in `tools/codex_station.py`: take `ANTHROPIC_BASE_URL`, replace its trailing `/anthropic` with `/workers-ai`, call `/v1/chat/completions`, and send the token in the `cf-aig-authorization` header. Please confirm.
-2. **Two new outcome values for free text.** I added `extracted` and `extraction_failed` as outcomes for text memory records, and each extracted candidate gets its own triple record with `source_memory_id`. The spec's original four outcomes don't cover a text record.
-3. **What counts as S5 RUN.** It means the preflight returned 200 and the live call was made, with the model's results reported as observed. It does not require the model to extract the expected triples.
-4. **Firm numbers I chose.** The seed is 8 to 12 entities and 10 to 14 facts (the order said "about 10" and "about 12"). The extractor timeout is 30 seconds, and probe excerpts are 300 characters.
-5. **S7 and S8 are additions.** The report table now has eight lines instead of the six the order names, so that R5 offline and R8 are covered even when S5 is NOT RUN.
-6. **Seed on first start.** The server seeds the store when it starts and the store file doesn't exist. That comes from the README, not the order.
+Unchanged ids: R1 to R8, and S1, S2, S4, S6, S7.
 
-This needs approval from another station before the build starts.
+## Open for the owner (carried from the expanded spec, still undecided)
+1. When ONTOBRAIN_GATEWAY_BASE is unset, the gateway base is derived from ANTHROPIC_BASE_URL by stripping /anthropic, following the tools/codex_station.py convention.
+2. Text records add two outcomes, extracted and extraction_failed. Each candidate also gets its own triple record carrying source_memory_id.
+3. S5 counts as RUN when the preflight returns 200 and the live call was made. Model quality is reported as observed.
+4. Numbers chosen by the spec writer: seed of 8 to 12 entities and 10 to 14 facts, a 30 s timeout, a 300 character probe excerpt.
+5. The report table has 8 rows (S1 to S8), more than the 6 the order names. The order's required literals S1 to S6 are still met.
+6. The server seeds a missing store at startup. This comes from the README, not the order.
+
+Approval belongs to another station.
 {"model": "claude-opus-5-5"}

@@ -1,0 +1,18 @@
+{
+  "company": "Halvorsen Analytics (fictional)",
+  "facts": [
+    {"subject": "Ana Ruiz", "subject_type": "Person", "relation": "member_of", "object": "Platform Team", "object_type": "Team"},
+    {"subject": "Ben Okafor", "subject_type": "Person", "relation": "member_of", "object": "Platform Team", "object_type": "Team"},
+    {"subject": "Ben Okafor", "subject_type": "Person", "relation": "reports_to", "object": "Ana Ruiz", "object_type": "Person"},
+    {"subject": "Ana Ruiz", "subject_type": "Person", "relation": "works_on", "object": "Project Atlas", "object_type": "Project"},
+    {"subject": "Project Atlas", "subject_type": "Project", "relation": "owns", "object": "Platform Team", "object_type": "Team"},
+    {"subject": "Ben Okafor", "subject_type": "Person", "relation": "authored", "object": "Atlas Design Note", "object_type": "Document"},
+    {"subject": "Atlas Design Note", "subject_type": "Document", "relation": "about", "object": "Project Atlas", "object_type": "Project"},
+    {"subject": "Atlas Design Note", "subject_type": "Document", "relation": "about", "object": "Adopt Event Sourcing", "object_type": "Decision"},
+    {"subject": "Chen Wei", "subject_type": "Person", "relation": "member_of", "object": "Research Guild", "object_type": "Team"},
+    {"subject": "Chen Wei", "subject_type": "Person", "relation": "authored", "object": "Graph Memory Primer", "object_type": "Document"},
+    {"subject": "Graph Memory Primer", "subject_type": "Document", "relation": "about", "object": "Knowledge Graphs", "object_type": "Concept"},
+    {"subject": "Chen Wei", "subject_type": "Person", "relation": "works_on", "object": "Project Beacon", "object_type": "Project"},
+    {"subject": "Project Beacon", "subject_type": "Project", "relation": "owns", "object": "Research Guild", "object_type": "Team"}
+  ]
+}

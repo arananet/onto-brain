@@ -9,13 +9,13 @@ Status: new
 
 Outcome: accepted
 
-Risk: medium
+Risk: high
 
-Surfaces: data, api, security, content
+Surfaces: api, data, security
 
 ## Routing
 
-**Decision**: Medium risk: full panel at policy models; Security surface: reviewer-security at strong model
+**Decision**: High risk: full panel at policy models, no reduction applied; Security surface: reviewer-security at strong model
 
 **Selected reviewers** (5):
 - reviewer-spec (model: review-balanced)
@@ -31,11 +31,23 @@ Surfaces: data, api, security, content
 
 Verdict: budget_exceeded
 
-The pipeline has no approver step, so no reviews were aggregated into a verdict.
+No reviews were produced in this run, so the verdict is no_reviews; standing project reviews are never counted. (Counted 0 reviews, expected 5.)
 
 ## Steps
 
 - intake: executed
 - spec-writer: executed
-- test-writer: budget_exceeded
+- test-writer: failed
+- builder: failed
+- checks-gate: failed
+- loopback: loopback
+- reviewer-spec: skipped
+- reviewer-security: skipped
+- reviewer-tests: skipped
+- reviewer-architecture: skipped
+- reviewer-design: skipped
+- reviewer-ux: skipped
+- approver: completed
+- triage-human: completed
+- deployer: budget_exceeded
 

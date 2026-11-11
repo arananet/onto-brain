@@ -20,11 +20,13 @@ Agents contribute in two ways: as explicit triples, or as free text that an extr
 
 ## Quickstart
 
+From the repository root:
+
 ```bash
-python3 -m onto_brain.server
+PYTHONPATH=src python3 -m onto_brain.server
 ```
 
-The server loads the ontology, seeds the store from data/seed.json on first run, and serves the JSON API. Contribute a fact:
+The server loads the ontology, seeds the store from data/seed.json on first run, and serves the JSON API on port 8765. Use `--store PATH` (or ONTOBRAIN_STORE) for the store file and `--port PORT` (or ONTOBRAIN_PORT) for the port. Free text contributions (POST /contribute/text) call Workers AI through the AI Gateway and read CF_AIG_TOKEN and ONTOBRAIN_GATEWAY_BASE from the environment. Contribute a fact:
 
 ```bash
 curl -s -X POST localhost:8765/contribute/triple -d '{"contributor":"agent-1","subject":"Ana Ruiz","subject_type":"Person","relation":"works_on","object":"Apollo","object_type":"Project"}'

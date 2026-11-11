@@ -13,12 +13,11 @@
   "intake_outcome": {
     "outcome": "accepted"
   },
-  "risk": "medium",
+  "risk": "high",
   "surfaces": [
-    "data",
     "api",
-    "security",
-    "content"
+    "data",
+    "security"
   ],
   "required_literals": [
     "S1",

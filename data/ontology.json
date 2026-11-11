@@ -1,0 +1,11 @@
+{
+  "entity_types": ["Person", "Team", "Project", "Document", "Decision", "Concept"],
+  "relations": {
+    "member_of": {"subject_types": ["Person"], "object_types": ["Team"], "functional": false},
+    "reports_to": {"subject_types": ["Person"], "object_types": ["Person"], "functional": true},
+    "works_on": {"subject_types": ["Person"], "object_types": ["Project"], "functional": false},
+    "owns": {"subject_types": ["Project"], "object_types": ["Team"], "functional": true},
+    "authored": {"subject_types": ["Person"], "object_types": ["Document"], "functional": false},
+    "about": {"subject_types": ["Document"], "object_types": ["Project", "Decision", "Concept"], "functional": false}
+  }
+}

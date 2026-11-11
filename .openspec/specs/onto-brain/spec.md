@@ -105,7 +105,7 @@ S3: ontology violations quarantined, duplicates recorded, graph unchanged. Prove
 - a. (Lena Ortiz, Person, owns, Data Platform, Team): quarantined_violation, RELATION_NOT_ALLOWED.
 - b. (Lena Ortiz, Robot, member_of, Data Platform, Team): quarantined_violation, UNKNOWN_ENTITY_TYPE.
 - c. (Lena Ortiz, Person, mentors, Data Platform, Team): quarantined_violation, UNKNOWN_RELATION.
-- d. a new subject with no subject_type: quarantined_violation, UNKNOWN_ENTITY_TYPE.
+- d. (Omar Diaz, no subject_type, member_of, a seeded Team, Team), where Omar Diaz is not a node: quarantined_violation, UNKNOWN_ENTITY_TYPE.
 - e. (a seeded Person, Person, works_on, a seeded Document D, Project): the effective pair Person to Project is allowed, but D is stored as Document, so quarantined_violation, TYPE_MISMATCH.
 - f. an exact repeat of a seeded fact: outcome duplicate, refers_to its seed memory id.
 - g. GET /quarantine lists the records of a to e with their reasons, ascending memory id, and none of f.
@@ -116,7 +116,7 @@ S4: functional conflict quarantined, accepted fact kept. Proves R3 step 4.
 
 S5: free text contribution through the live extractor. Proves R5 live path. Run as python3 tests/live_s5_check.py (not discovered by the offline suite because its name does not start with test_), with ONTOBRAIN_EXTRACTOR_MODEL unset.
 - a. Preflight: POST {base}/workers-ai/v1/chat/completions with the CF_AIG_TOKEN token and body {"model": "@cf/meta/llama-3.1-8b-instruct", "messages": [{"role": "user", "content": "Reply with the word ok."}], "max_tokens": 8}. Record the HTTP status and the pinned model id.
-- b. If the preflight answers 200: against a fresh seeded temp store, POST /contribute/text with contributor live-s5 and the text "Lena Ortiz is a member of the Data Platform team and works on Project Kestrel." (expected triples: Lena Ortiz member_of Data Platform; Lena Ortiz works_on Project Kestrel), then POST /contribute/text with "Project Kestrel reports to Lena Ortiz." (expected: a reports_to with a Project subject, which R3 must quarantine as RELATION_NOT_ALLOWED if the model extracts it). Record the model id from the answer (it must equal @cf/meta/llama-3.1-8b-instruct), the raw extraction, the expected triples next to the extracted triples, and the outcome and reason of each extracted triple. S5 is RUN. Whether the model extracted the expected triples is reported as observed, not adjusted.
+- b. If the preflight answers 200: start the R4 server on an ephemeral 127.0.0.1 port against a fresh temp store (seeded at startup per R4) using WorkersAIExtractor, POST /contribute/text with contributor live-s5 and the text "Lena Ortiz is a member of the Data Platform team and works on Project Kestrel." (expected triples: Lena Ortiz member_of Data Platform; Lena Ortiz works_on Project Kestrel), then POST /contribute/text with "Project Kestrel reports to Lena Ortiz." (expected: a reports_to with a Project subject, which R3 quarantines as RELATION_NOT_ALLOWED when typed Project, or as TYPE_MISMATCH when typed Person while Project Kestrel is stored as Project). Record the model id from the answer (it must equal @cf/meta/llama-3.1-8b-instruct), the raw extraction, the expected triples next to the extracted triples, and the outcome and reason of each extracted triple. S5 is RUN. Whether the model extracted the expected triples is reported as observed, not adjusted.
 - c. If the preflight does not answer 200, or CF_AIG_TOKEN or the base is absent: the check prints NOT RUN with the status (or the missing variable name) and the first 300 characters of the response body, and S5 is reported NOT RUN.
 - d. In every case the token value appears in no output, file or record. Substituting another model, retrying with another model, or reporting S5 as passed without the live call fails this spec.
 
@@ -137,10 +137,10 @@ S7: offline extraction is defensive and uses the R3 path. Proves R5 offline. Use
 
 S8: layout, standard library only, no dashes, no secret. Proves R8 and the guardrails.
 - a. Every module named in R8 exists under src/onto_brain/, and data/ontology.json and data/seed.json exist.
-- b. Every import in src/ and tests/ resolves to the standard library or to onto_brain (checked against sys.stdlib_module_names).
+- b. Every import in src/ and tests/ resolves to the standard library (checked against sys.stdlib_module_names), to onto_brain, or to a helper module that is itself a file under tests/.
 - c. No file in src/, tests/, data/ or the README contains U+2014 or U+2013.
 - d. python3 -m onto_brain.server --help, run with PYTHONPATH=src, exits 0 and its output names the default port 8765.
-- e. After the offline suite, no store file written by the tests contains the test token string.
+- e. In the S7 tests, after each text contribution made through WorkersAIExtractor with the test token set, the raw text of the store file does not contain the test token string, and neither does the text result object.
 
 ## Guardrails
 
