@@ -9,5 +9,6 @@
     "merge anvil/run-onto-brain into main",
     "close issue 1 as completed",
     "file the S5 follow-on order wo-gh-2 (stage only, no run fired)"
-  ]
+  ],
+  "merge_commit": "e7dabd51f932b81b9441d394e0dce7dd792f2304"
 }
