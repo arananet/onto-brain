@@ -1,26 +1,23 @@
-I made one correction to the spec at `.openspec/specs/onto-brain/spec.md`; the rest was already complete. My notes for the next stations are in `runs/wo-gh-1/spec-writer.output.md`.
+I updated the spec in place at `.openspec/specs/onto-brain/spec.md` and wrote the station output to `runs/wo-gh-1/spec-writer.output.md`. The spec already covered everything in the work order, so this pass only fixed two errors in which test files are protected.
 
-**What was wrong:** the spec said no files under `tests/` exist at the base ref (commit 0a55e11). They do: 12 are already tracked.
-- The eight `test_*.py` files.
-- `fake_extractor.py`, `stub_gateway.py`, `ob_helpers.py` and `live_s5_check.py`.
+**What changed (R8 and the Allowed write set):**
+- **Wrong base commit.** The spec said the base was commit `0a55e11`, but that commit doesn't exist in this repo. The run actually started from `4ebe606`, so the spec now names that.
+- **One protected test was missing from the list.** `tests/test_spec_supplement.py` already exists at the base commit but wasn't listed as protected. The work order forbids changing any test file that exists at the base, so it's now on the list, which makes 13 files.
 
-The work order forbids changing any file under `tests/` that exists at the base ref, so the old wording would have pointed the builder at files it must not touch.
+No requirement or scenario was added, removed or reworded (R1 to R8, S1 to S8).
 
-**What I changed:**
-- **R8:** the existing test files are now named as protected, and the code must pass them as they are. Any new test has to be a new file with a name not used at the base ref, and it must import the real code.
-- **Allowed write set:** the false sentence is gone. It now lists the 12 protected files by name and allows only new files under `tests/`. If a protected test disagrees with the spec, the builder reports the clause and the test instead of editing it.
-
-Requirement ids R1 to R7 and scenarios S1 to S8 are unchanged. I checked the work order line by line against the spec and nothing in it is missing. The order's required literals (S1 to S6 and "tests") are covered by the builder report section. The spec contains no em or en dashes.
-
-The base ref already contains the full `src/onto_brain/` code and both data files. I ran the offline suite there and got `Ran 63 tests ... OK`.
+**Checks:** at the base commit, the offline suite (`python3 -m unittest discover -s tests`, run with no environment variables) prints "Ran 83 tests" and then OK. The spec contains no em or en dash.
 
 **Decisions for you:**
-1. When `ONTOBRAIN_GATEWAY_BASE` is unset, the spec works out the gateway address from `ANTHROPIC_BASE_URL`, the same way `tools/codex_station.py` does. The order only mentions the override.
-2. Free-text records get two outcomes, `extracted` and `extraction_failed`, and each extracted triple gets its own record linking back to the text (`source_memory_id`).
-3. S5 counts as RUN when the probe returns 200 and the live call was made. How well the model extracted is reported as observed.
-4. I chose these numbers: a seed of 8 to 12 entities and 10 to 14 facts (the order says "about 10" and "about 12"), a 30-second timeout, and a 300-character probe excerpt.
-5. The builder report table has eight rows (S1 to S8); the order names six.
-6. The server seeds a missing store at startup. That comes from the README, not the order.
-7. Since the code and passing tests already exist, please confirm this refire is meant to check and finish that code rather than rebuild it.
+1. If `ONTOBRAIN_GATEWAY_BASE` isn't set, the spec works out the gateway address from `ANTHROPIC_BASE_URL`, the way `tools/codex_station.py` does. The work order only mentions the override.
+2. The spec adds two outcomes for free-text records, `extracted` and `extraction_failed`. Each extracted triple also gets its own memory record that points back to the text record (`source_memory_id`).
+3. S5 counts as RUN only when the gateway probe answers 200 and the live call was actually made. How well the model extracted is reported as observed, not adjusted.
+4. I picked some numbers the order didn't give exactly:
+   - a seed of 8 to 12 entities and 10 to 14 facts, where the order says "about 10" and "about 12"
+   - a 30 second timeout on the model call
+   - a 300 character excerpt of the probe response
+5. The builder report table has 8 rows (S1 to S8). The order asks for 6, and the extra rows still meet its required strings.
+6. The server loads the seed when it starts with no store file. That comes from the README, not the order.
+7. The repo already holds an implementation that passes all 83 tests. Please confirm this rerun is meant to check and finish that code, mainly the live S5 run now that `CF_AIG_TOKEN` reaches the line step, rather than rebuild it.
 
 Approval belongs to another station.

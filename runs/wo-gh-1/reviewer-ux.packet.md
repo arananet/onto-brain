@@ -172,6 +172,30 @@ No specific product type declared. Using general guidelines only.
 - Group related elements together with whitespace separating distinct sections
 
 
+## Quality Charter
+
+Product type: physical_product
+
+Observable criteria:
+
+- **Materials**: Surfaces read as the materials the product is actually made of
+- **Light**: One coherent light story, with shadows and reflections that agree with it
+- **Contact**: Objects meet skin, surfaces and each other the way physical things do
+- **Scale**: The object's size reads true against its context and human anatomy
+
+
+## Reference Anchors
+
+⚠️ **WARNING**: This run has no reference anchors.
+
+The review will proceed under the charter floor alone.
+
+
+## Rendered evidence
+
+**Note:** Rendered evidence could not be captured for this run. Reason: no servable configuration found. This review judged source only.
+
+
 ## Work order
 
 - id: wo-gh-1
@@ -212,15 +236,14 @@ GitHub issue: https://github.com/arananet/onto-brain/issues/1
 
 - intake: executed
 - spec-writer: executed
-- test-writer: failed
-- builder: failed
-- checks-gate: failed
-- loopback: loopback
-- reviewer-spec: skipped
-- reviewer-security: skipped
-- reviewer-tests: skipped
-- reviewer-architecture: skipped
-- reviewer-design: skipped
+- test-writer: executed
+- builder: executed
+- checks-gate: passed
+- reviewer-spec: executed
+- reviewer-security: executed
+- reviewer-tests: executed
+- reviewer-architecture: executed
+- reviewer-design: executed
 
 ## Run context
 
@@ -230,6 +253,12 @@ Read the upstream work before you start; it is the input your station builds on.
 - Output of intake: runs/wo-gh-1/intake.output.md
 - Output of spec-writer: runs/wo-gh-1/spec-writer.output.md
 - Output of test-writer: runs/wo-gh-1/test-writer.output.md
+- Output of builder: runs/wo-gh-1/builder.output.md
+- Output of reviewer-spec: runs/wo-gh-1/reviewer-spec.output.md
+- Output of reviewer-security: runs/wo-gh-1/reviewer-security.output.md
+- Output of reviewer-tests: runs/wo-gh-1/reviewer-tests.output.md
+- Output of reviewer-architecture: runs/wo-gh-1/reviewer-architecture.output.md
+- Output of reviewer-design: runs/wo-gh-1/reviewer-design.output.md
 
 ## Output contract
 

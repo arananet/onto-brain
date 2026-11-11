@@ -2,12 +2,12 @@
   "station": "reviewer-architecture",
   "verdict": "pass",
   "findings": [
-    "Structure fits R8: one module per responsibility under src/onto_brain (ontology, store, curation, extraction, queries, seed, server), with tests mirroring them and data files in data/ at the repo root.",
-    "Dependencies point one way. store and ontology are leaves, curation depends on store, seed on curation, queries on store, and only server (the delivery edge) imports the others. No core module imports server, and I found no cycles.",
-    "Standard library only in source and tests. No database, framework or MCP was added, so the new-dependency bar is met.",
-    "Input is parsed and validated at the edges. The ontology fails closed on load, the server returns machine readable 400 errors, and curation quarantines instead of mutating nodes or edges, which matches the fail closed principle.",
-    "Minor, not blocking: brain/decisions does not exist, so no accepted decision records constrain this work. The choices to use a single JSON store and keep MCP out of v1 are not written down. A short decision record would help the next change.",
-    "Minor, not blocking: server.py is the largest module at 226 lines and mixes routing and request parsing. It is still cohesive and does not justify a split in v1.",
-    "Only tests/test_spec_supplement.py is new under tests/. The other test files are not shown as modified, so the rule against changing base-ref tests is respected. I found no em or en dashes in src, tests or data."
+    "Layout matches R8: one module per responsibility under src/onto_brain (ontology, store, curation, extraction, queries, seed, server), tests mirror them, data files sit in data/ at the repo root.",
+    "Dependencies point one way: ontology and store are leaves, curation depends on store only, seed on curation, queries on store, and server is the only edge that imports everything. Extraction does not import curation or store.",
+    "Python standard library only in source; no database, framework or MCP. The store is a single JSON file with locking and atomic replace via tempfile.",
+    "Input is validated at the boundary (check_triple, ontology load fails closed) and trusted data goes inward. Violations are quarantined without mutating nodes or edges.",
+    "Minor: brain/decisions does not exist, so there is no accepted decision record to check against. The pinned model being deprecated (S5 NOT RUN) is a choice the owner should record as a decision when a new model is pinned.",
+    "Minor: the pinned model id lives in both extraction.py DEFAULT_MODEL and tests/live_s5_check.py, a second copy of one fact. Acceptable now, but it should be consolidated when the model is re-pinned.",
+    "No em or en dash found in src, data or tests."
   ]
 }

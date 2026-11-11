@@ -1,31 +1,24 @@
-I added 20 tests in one new file, `tests/test_spec_supplement.py`, and the full project check passes: `Ran 83 tests in 18.138s` / `OK`. One part of the definition of done can't be met: the base ref already contains the full implementation, so the new tests can't fail "before the build".
+I added 6 tests in one new file, `tests/test_s5_harness.py`. They cover the parts of S5 that the existing suite didn't test. The project check now gives `Ran 89 tests in 19.494s` / `OK`, up from 83 before, and it also passes with an empty environment.
 
-**Baseline:** the base ref already had the code in `src/onto_brain/` and `data/`, plus 12 protected test files covering S1 to S8. Before my change the suite ran 63 tests, all passing. I didn't edit, skip or delete any existing test; `git status` shows only the new file under `tests/`.
+**Starting point:** the implementation and 13 protected test files were already in the base ref (4ebe606), and all 83 tests passed. The spec change in this run only updated the base-ref wording, so the job was to find coverage gaps rather than write tests ahead of a build.
 
-**Showing the new tests can fail:** instead, I ran them against throwaway copies of the repo with one deliberate bug in each. The real tree was not changed. Five of six bugs were each caught by the intended test:
-- path search ordering by name instead of memory id
-- the token left unredacted when the model echoes it
-- `ONTOBRAIN_PORT` ignored
-- the HTTP status not recorded on a failed extraction
-- the reason dropped from a quarantined record
+**Gap filled:** for S5, only two of the "NOT RUN" cases of `tests/live_s5_check.py` were tested (missing token, probe returns 401). The new tests run the real script against the local stub gateway on 127.0.0.1, so no external network or real token is needed. They check:
+- **S5b, the RUN case:** a probe with the exact spec body; three calls, all to the pinned model with the right route and auth header; the pinned model reported; the raw extraction printed; each triple's outcome, including RELATION_NOT_ALLOWED for the `reports_to` with a Project subject.
+- **S5d, no substitution:** with `ONTOBRAIN_EXTRACTOR_MODEL` set to another model, every request still names the pinned model.
+- **S5d, token never leaks:** when the model echoes the token back, it appears in neither the output nor the store.
+- **S5c, the other NOT RUN cases:** missing gateway base (the variable is named in the message), the probe connection dropping, and a probe returning 500. After a failed probe, no further calls are made.
 
-The sixth bug, dropping empty payload values, went unnoticed because no test triple has an empty value. No scenario requires that case.
+**Can the tests fail?** They can't fail "before the build" because the build already exists. Instead I made five deliberate defects in throwaway copies of the repo, and each one made the intended test fail: model substitution, the token not being removed, the RELATION_NOT_ALLOWED check skipped, the probe naming another model, and the script carrying on after a failed probe.
 
-**Scenario to added tests** (the protected base tests still cover every scenario):
+**Scenario map:**
 
-| Scenario | What the new tests add |
+| Scenario | Tests |
 |---|---|
-| S1 | an unmodified ontology copy loads (control); one bad type among several object types fails, the error names `about` and the type, and no store is created |
-| S2 | no temp file after mixed outcomes; payload stored as received; reason present only on quarantined records; 12 parallel POSTs get unique, gapless ids; the server command honours `--store`/`--port` and `ONTOBRAIN_STORE`/`ONTOBRAIN_PORT` and seeds a missing store |
-| S3 | a duplicate over HTTP answers 200 with `refers_to`; every missing query parameter gives 400 `MISSING_PARAMETER`; each missing triple field is named; malformed `/contribute/text` bodies give 400; PUT and PATCH give 404 `NOT_FOUND` |
-| S4 | over HTTP: the conflict answer refers to the kept fact, `/ask` still returns only that fact, and repeating it is a duplicate |
-| S5 | **not covered:** it is a live network check by spec. I didn't make the live call; the existing offline harness tests are unchanged |
-| S6 | a tie between equal-length paths is broken by memory id, not name, in both directions; `/path` and `/entity` over HTTP match the library |
-| S7 | a gateway 500 appends exactly one text record and stores the status; an extracted fact repeating a seed fact is recorded as a duplicate; a failed extraction over HTTP still answers 200 |
-| S8 | the token never appears in the store or the answer, even when the model echoes it or the gateway returns an error |
+| S1–S4, S6–S8 | Already covered by the protected tests (named S1a…S8e); nothing added |
+| S5 | 2 existing tests in `test_layout.py`, plus the 6 new ones |
 
-**Caveats:**
-- The current server handles one request at a time, so the S2 parallel test checks the promise (unique, gapless ids) but doesn't stress the store lock.
-- The spec says the HTTP status is "recorded" without naming a field, so that test looks for 500 in any field of the text record rather than a fixed key name.
+**Not covered:**
+- The live S5 call itself. The spec makes it a separate live check that the builder reports, and I made no live call.
+- The 30-second extractor timeout, because testing it would add a 30-second wait to the suite.
 
-The station report, with the per-test map and the bug-injection results, is in `runs/wo-gh-1/test-writer.output.md`. Approval belongs to another station.
+No protected test file was changed (`git diff HEAD -- tests` is clean), and neither file I wrote contains an em or en dash. The full handoff, with the mutation table, is in `runs/wo-gh-1/test-writer.output.md`.

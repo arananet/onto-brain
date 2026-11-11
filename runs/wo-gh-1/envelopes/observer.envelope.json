@@ -1,0 +1,33 @@
+{
+  "schema": "anvil/envelope@1",
+  "from_station": "observer",
+  "to_station": null,
+  "work_order_id": "wo-gh-1",
+  "artifact_path": "runs/wo-gh-1/observer.output.md",
+  "status": "executed",
+  "created_at": "2026-11-11T04:44:41.038653+00:00",
+  "usage": {
+    "input_tokens": 86238,
+    "output_tokens": 957,
+    "cached_input_tokens": 75536,
+    "cache_creation_input_tokens": 10694,
+    "reasoning_tokens": 0,
+    "total_tokens": 87195,
+    "input_tokens_includes_cache": true
+  },
+  "tokens": {
+    "input_tokens": 86238,
+    "output_tokens": 957,
+    "cached_input_tokens": 75536,
+    "cache_creation_input_tokens": 10694,
+    "reasoning_tokens": 0,
+    "total_tokens": 87195,
+    "input_tokens_includes_cache": true
+  },
+  "configured_model": "claude-sonnet-5-5",
+  "executor": {
+    "kind": "command",
+    "detail": "python3"
+  },
+  "executed_model": "claude-sonnet-5-5"
+}

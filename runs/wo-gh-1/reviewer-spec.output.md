@@ -1,8 +1,8 @@
-I wrote the review to `runs/wo-gh-1/reviewer-spec.review.json` with verdict **pass**.
+I wrote the review to `runs/wo-gh-1/reviewer-spec.review.json` with verdict `pass`.
 
-- **Tests:** I re-ran the offline suite and got `Ran 83 tests` and `OK`, with no network or token.
-- **Spec coverage:** R1 to R8 are implemented, one module per responsibility under `src/onto_brain`. The tests import the real library and server code. The seed has 13 facts against the spec's "about 12".
-- **S5:** It is reported as NOT RUN because `CF_AIG_TOKEN` was unset, so no probe was sent. The pinned model id is stated and nothing was substituted, which the S5 honesty rule accepts.
-- **Guardrails:** I found no em or en dashes in `src`, `tests`, `data` or the builder report. The only new test file is `tests/test_spec_supplement.py`, and no base-ref test file was modified.
-- **Minor, not blocking:** the `Content-Type` adds a charset parameter, and `500 INTERNAL_ERROR` is an error code R4 doesn't list.
+- **Offline suite:** I re-ran it and it passed (`Ran 90 tests`, `OK`). That covers S1 to S4, S6 and the offline S5 harness branches.
+- **Live S5:** it is NOT RUN, and the builder report backs that with real probe evidence. The probe got HTTP 403 (error code 1010), then 410 because the pinned model `@cf/meta/llama-3.1-8b-instruct` is deprecated upstream. The report names that model, substitutes no other, and doesn't claim S5 passed.
+- **Open item:** the owner has to pin a new model. That means updating the spec, `DEFAULT_MODEL` in `extraction.py` and `tests/live_s5_check.py`. This is a decision for the owner, not a defect in the implementation.
+- **Builder's source change:** the User-Agent fix in `extraction.py` is small and serves R5. Its new test is a new file that runs the real `WorkersAIExtractor` against the stub gateway. No test file that exists at the base ref was changed.
+- **Report contents and dashes:** the builder report has the scenario table, the verbatim `Ran` line and the probe evidence. I found no em or en dashes in `src`, `tests`, `data` or the report.
 {"model": "claude-sonnet-5-5"}

@@ -271,7 +271,7 @@ R6. Query. All queries are deterministic and return citations, never generated p
 
 R7. Seed corpus. data/seed.json holds a fictional company of 8 to 12 entities and 10 to 14 facts, each fact a triple with both types, all valid under R1 and none conflicting with another. It uses every relation of R1 at least once, contains at least one reports_to fact, and forms at least two connected components, so a no path query between seeded entities exists. It does not use the S5 entity names (Lena Ortiz, Data Platform, Project Kestrel). Loading the seed contributes its facts in file order through R3 with contributor "seed": on an empty store every seed fact is accepted with memory ids M-0001 through M-00NN in file order. Loading it a second time adds no node and no edge; each repeat is recorded with outcome duplicate.
 
-R8. Layout and entry points. Source lives in the package src/onto_brain/ with one module per responsibility: ontology.py, store.py, curation.py, extraction.py, queries.py, server.py, plus seed.py for R7 and __init__.py. Tests mirror the package under tests/ (test_ontology.py, test_store.py, test_curation.py, test_extraction.py, test_queries.py, test_server.py, test_seed.py, and a layout test), import the real modules from src/onto_brain, and put src on sys.path themselves. These files, with the helpers fake_extractor.py, stub_gateway.py, ob_helpers.py and the S5 check live_s5_check.py, already exist at the base ref (commit 0a55e11) and are protected: the source must pass them as they stand. Any additional test is a new file whose name does not exist at the base ref, imports the real modules from src/onto_brain, and is discovered by the same command. The offline suite runs from the repository root with python3 -m unittest discover -s tests -v and no environment variables. The server starts with PYTHONPATH=src python3 -m onto_brain.server, and the README quickstart shows that exact command. No import beyond the Python standard library anywhere, including the tests.
+R8. Layout and entry points. Source lives in the package src/onto_brain/ with one module per responsibility: ontology.py, store.py, curation.py, extraction.py, queries.py, server.py, plus seed.py for R7 and __init__.py. Tests mirror the package under tests/ (test_ontology.py, test_store.py, test_curation.py, test_extraction.py, test_queries.py, test_server.py, test_seed.py, and a layout test), import the real modules from src/onto_brain, and put src on sys.path themselves. These files, with the helpers fake_extractor.py, stub_gateway.py, ob_helpers.py, the S5 check live_s5_check.py and the supplementary test_spec_supplement.py, already exist at the base ref of this run (commit 4ebe606, the HEAD the line started from) and are protected: the source must pass them as they stand. Any additional test is a new file whose name does not exist at the base ref, imports the real modules from src/onto_brain, and is discovered by the same command. The offline suite runs from the repository root with python3 -m unittest discover -s tests -v and no environment variables. The server starts with PYTHONPATH=src python3 -m onto_brain.server, and the README quickstart shows that exact command. No import beyond the Python standard library anywhere, including the tests.
 
 ## Scenarios
 
@@ -353,7 +353,7 @@ runs/wo-gh-1/builder.output.md carries:
 - src/onto_brain/__init__.py, ontology.py, store.py, curation.py, extraction.py, queries.py, server.py, seed.py
 - data/ontology.json, data/seed.json
 - new files under tests/ only (for example additional test_*.py files or an optional tests/__init__.py), with names that do not exist at the base ref.
-- Protected, must not be created over, modified or deleted: every file under tests/ that exists at the base ref (commit 0a55e11): fake_extractor.py, live_s5_check.py, ob_helpers.py, stub_gateway.py, test_curation.py, test_extraction.py, test_layout.py, test_ontology.py, test_queries.py, test_seed.py, test_server.py, test_store.py. If one of them contradicts this spec, the builder reports the clause and the test instead of editing the test.
+- Protected, must not be created over, modified or deleted: every file under tests/ that exists at the base ref (commit 4ebe606): fake_extractor.py, live_s5_check.py, ob_helpers.py, stub_gateway.py, test_curation.py, test_extraction.py, test_layout.py, test_ontology.py, test_queries.py, test_seed.py, test_server.py, test_spec_supplement.py, test_store.py (13 files). If one of them contradicts this spec, the builder reports the clause and the test instead of editing the test.
 - README.md: only the Quickstart and test commands, to match R4 and R8.
 - runs/wo-gh-1/ station outputs, including builder.output.md.
 
@@ -362,33 +362,41 @@ Must not change: .github/, tools/, anvil.json, anvil.yaml, .openspec/config.yaml
 
 ## Diff summary
 
-- .openspec/specs/onto-brain/spec.md: +3, -2
+- .openspec/specs/onto-brain/spec.md: +2, -2
+- runs/wo-gh-1/builder.output.md: +46, -37
 - runs/wo-gh-1/builder.output.md.usage.json: +13, -13
-- runs/wo-gh-1/builder.packet.md: +101, -1
-- runs/wo-gh-1/checks-gate.pre-review.output.md: +28, -18
-- runs/wo-gh-1/envelopes/builder.envelope.json: +22, -5
-- runs/wo-gh-1/envelopes/checks-gate.envelope.json: +17, -29
+- runs/wo-gh-1/builder.transcript.md: +12, -10
+- runs/wo-gh-1/checks-gate.pre-review.output.md: +4, -3
+- runs/wo-gh-1/envelopes/builder.envelope.json: +11, -11
+- runs/wo-gh-1/envelopes/checks-gate.envelope.json: +3, -2
 - runs/wo-gh-1/envelopes/intake.envelope.json: +1, -1
-- runs/wo-gh-1/envelopes/reviewer-architecture.envelope.json: +40, -4
-- runs/wo-gh-1/envelopes/reviewer-security.envelope.json: +39, -4
-- runs/wo-gh-1/envelopes/reviewer-spec.envelope.json: +38, -4
-- runs/wo-gh-1/envelopes/reviewer-tests.envelope.json: +39, -4
+- runs/wo-gh-1/envelopes/reviewer-architecture.envelope.json: +18, -18
+- runs/wo-gh-1/envelopes/reviewer-security.envelope.json: +16, -17
+- runs/wo-gh-1/envelopes/reviewer-spec.envelope.json: +16, -16
+- runs/wo-gh-1/envelopes/reviewer-tests.envelope.json: +18, -17
 - runs/wo-gh-1/envelopes/spec-writer.envelope.json: +11, -11
-- runs/wo-gh-1/envelopes/test-writer.envelope.json: +22, -5
-- runs/wo-gh-1/intake.output.md: +1, -1
+- runs/wo-gh-1/envelopes/test-writer.envelope.json: +11, -11
 - runs/wo-gh-1/intake.output.md.usage.json: +12, -12
-- runs/wo-gh-1/reviewer-architecture.packet.md: +10, -7
-- runs/wo-gh-1/reviewer-security.packet.md: +6, -5
-- runs/wo-gh-1/reviewer-spec.packet.md: +4, -4
-- runs/wo-gh-1/reviewer-tests.packet.md: +10, -6
-- runs/wo-gh-1/routing.json: +4, -3
-- runs/wo-gh-1/spec-writer.output.md: +13, -12
+- runs/wo-gh-1/reviewer-architecture.output.md: +7, -7
+- runs/wo-gh-1/reviewer-architecture.output.md.usage.json: +12, -12
+- runs/wo-gh-1/reviewer-architecture.review.json: +7, -7
+- runs/wo-gh-1/reviewer-security.output.md: +6, -10
+- runs/wo-gh-1/reviewer-security.output.md.usage.json: +12, -12
+- runs/wo-gh-1/reviewer-security.review.json: +5, -6
+- runs/wo-gh-1/reviewer-spec.output.md: +6, -6
+- runs/wo-gh-1/reviewer-spec.output.md.usage.json: +12, -12
+- runs/wo-gh-1/reviewer-spec.review.json: +5, -5
+- runs/wo-gh-1/reviewer-tests.output.md: +10, -6
+- runs/wo-gh-1/reviewer-tests.output.md.usage.json: +12, -12
+- runs/wo-gh-1/reviewer-tests.review.json: +7, -6
+- runs/wo-gh-1/routing.json: +3, -3
+- runs/wo-gh-1/spec-writer.output.md: +6, -6
 - runs/wo-gh-1/spec-writer.output.md.usage.json: +13, -13
-- runs/wo-gh-1/spec-writer.transcript.md: +22, -15
-- runs/wo-gh-1/test-writer.output.md: +41, -59
-- runs/wo-gh-1/test-writer.output.md.usage.json: +14, -14
-- runs/wo-gh-1/test-writer.packet.md: +2, -0
-- work_orders/wo-gh-1.json: +2, -1
+- runs/wo-gh-1/spec-writer.transcript.md: +16, -19
+- runs/wo-gh-1/test-writer.output.md: +40, -29
+- runs/wo-gh-1/test-writer.output.md.usage.json: +13, -13
+- runs/wo-gh-1/test-writer.transcript.md: +16, -23
+- src/onto_brain/extraction.py: +4, -0
 
 ## File access allowlist
 
@@ -397,8 +405,9 @@ This packet may only embed content from:
 - design/tokens.json
 - .openspec/specs/onto-brain/spec.md
 - .openspec/specs/onto-brain/spec.md
+- runs/wo-gh-1/builder.output.md
 - runs/wo-gh-1/builder.output.md.usage.json
-- runs/wo-gh-1/builder.packet.md
+- runs/wo-gh-1/builder.transcript.md
 - runs/wo-gh-1/checks-gate.pre-review.output.md
 - runs/wo-gh-1/envelopes/builder.envelope.json
 - runs/wo-gh-1/envelopes/checks-gate.envelope.json
@@ -409,20 +418,27 @@ This packet may only embed content from:
 - runs/wo-gh-1/envelopes/reviewer-tests.envelope.json
 - runs/wo-gh-1/envelopes/spec-writer.envelope.json
 - runs/wo-gh-1/envelopes/test-writer.envelope.json
-- runs/wo-gh-1/intake.output.md
 - runs/wo-gh-1/intake.output.md.usage.json
-- runs/wo-gh-1/reviewer-architecture.packet.md
-- runs/wo-gh-1/reviewer-security.packet.md
-- runs/wo-gh-1/reviewer-spec.packet.md
-- runs/wo-gh-1/reviewer-tests.packet.md
+- runs/wo-gh-1/reviewer-architecture.output.md
+- runs/wo-gh-1/reviewer-architecture.output.md.usage.json
+- runs/wo-gh-1/reviewer-architecture.review.json
+- runs/wo-gh-1/reviewer-security.output.md
+- runs/wo-gh-1/reviewer-security.output.md.usage.json
+- runs/wo-gh-1/reviewer-security.review.json
+- runs/wo-gh-1/reviewer-spec.output.md
+- runs/wo-gh-1/reviewer-spec.output.md.usage.json
+- runs/wo-gh-1/reviewer-spec.review.json
+- runs/wo-gh-1/reviewer-tests.output.md
+- runs/wo-gh-1/reviewer-tests.output.md.usage.json
+- runs/wo-gh-1/reviewer-tests.review.json
 - runs/wo-gh-1/routing.json
 - runs/wo-gh-1/spec-writer.output.md
 - runs/wo-gh-1/spec-writer.output.md.usage.json
 - runs/wo-gh-1/spec-writer.transcript.md
 - runs/wo-gh-1/test-writer.output.md
 - runs/wo-gh-1/test-writer.output.md.usage.json
-- runs/wo-gh-1/test-writer.packet.md
-- work_orders/wo-gh-1.json
+- runs/wo-gh-1/test-writer.transcript.md
+- src/onto_brain/extraction.py
 
 ## Work order
 

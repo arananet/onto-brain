@@ -17,6 +17,9 @@ ROUTE = "/workers-ai/v1/chat/completions"
 TIMEOUT_SECONDS = 30
 CANDIDATE_KEYS = ("subject", "relation", "object", "subject_type", "object_type")
 ERROR_BODY_LIMIT = 2000
+# The gateway's edge rejects urllib's default "Python-urllib/x.y" agent with
+# 403 "error code: 1010" (observed in the wo-gh-1 S5 preflight), so name ourselves.
+USER_AGENT = "onto-brain/1"
 
 GATEWAY_NOT_CONFIGURED = "GATEWAY_NOT_CONFIGURED"
 TOKEN_MISSING = "TOKEN_MISSING"
@@ -117,6 +120,7 @@ class WorkersAIExtractor:
         request = urllib.request.Request(base + ROUTE, data=json.dumps(body).encode("utf-8"), method="POST")
         request.add_header("Content-Type", "application/json")
         request.add_header("cf-aig-authorization", "Bearer " + token)
+        request.add_header("User-Agent", USER_AGENT)
         try:
             with urllib.request.urlopen(request, timeout=self.timeout) as response:
                 status = response.status

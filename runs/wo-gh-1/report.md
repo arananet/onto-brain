@@ -29,9 +29,9 @@ Surfaces: api, data, security, content
 
 ## Verdict
 
-Verdict: budget_exceeded
+Verdict: approved
 
-The pipeline has no approver step, so no reviews were aggregated into a verdict.
+All counted reviews passed. (Expected 5 reviews after routing.)
 
 ## Steps
 
@@ -44,5 +44,10 @@ The pipeline has no approver step, so no reviews were aggregated into a verdict.
 - reviewer-security: executed
 - reviewer-tests: executed
 - reviewer-architecture: executed
-- reviewer-design: budget_exceeded
+- reviewer-design: executed
+- reviewer-ux: routed_out
+- approver: completed
+- triage-human: completed
+- deployer: packet_ready
+- observer: executed
 

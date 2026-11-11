@@ -3,16 +3,17 @@ Basis: builder_delta
 Attempt: 1
 
 # Protected Path Additions (Observed, Not Violations)
-Protected path addition (observed): tests/test_spec_supplement.py (matches tests/)
+Protected path addition (observed): tests/__pycache__/test_extraction_user_agent.cpython-312.pyc (matches tests/)
+Protected path addition (observed): tests/test_extraction_user_agent.py (matches tests/)
 
 # Check Commands
 ## Command 1: PYTHONPATH=src:. python3 -m unittest discover -s tests
 Exit code: 0
 Output:
 ```
-...................................................................................
+..........................................................................................
 ----------------------------------------------------------------------
-Ran 83 tests in 16.453s
+Ran 90 tests in 19.304s
 
 OK
 

@@ -5,34 +5,34 @@
   "work_order_id": "wo-gh-1",
   "artifact_path": "runs/wo-gh-1/reviewer-spec.output.md",
   "status": "executed",
-  "created_at": "2026-11-11T04:28:51.556996+00:00",
+  "created_at": "2026-11-11T04:43:11.022682+00:00",
   "usage": {
-    "input_tokens": 62542,
-    "output_tokens": 1086,
-    "cached_input_tokens": 40500,
-    "cache_creation_input_tokens": 22036,
+    "input_tokens": 63590,
+    "output_tokens": 1298,
+    "cached_input_tokens": 40962,
+    "cache_creation_input_tokens": 22622,
     "reasoning_tokens": 0,
-    "total_tokens": 63628,
+    "total_tokens": 64888,
     "input_tokens_includes_cache": true
   },
   "tokens": {
-    "input_tokens": 62542,
-    "output_tokens": 1086,
-    "cached_input_tokens": 40500,
-    "cache_creation_input_tokens": 22036,
+    "input_tokens": 63590,
+    "output_tokens": 1298,
+    "cached_input_tokens": 40962,
+    "cache_creation_input_tokens": 22622,
     "reasoning_tokens": 0,
-    "total_tokens": 63628,
+    "total_tokens": 64888,
     "input_tokens_includes_cache": true
   },
   "review": {
     "station": "reviewer-spec",
     "verdict": "pass",
     "findings": [
-      "Offline suite re-run by the reviewer: Ran 83 tests, OK, no network or token needed. Modules map one per responsibility under src/onto_brain with mirrored tests (R8).",
-      "R1 to R7 clauses are implemented and covered by tests that import the real library and server code; the seed has 13 facts, close to the stated 12.",
-      "S5 is honestly reported as NOT RUN: CF_AIG_TOKEN was unset, no probe was sent, and the pinned model @cf/meta/llama-3.1-8b-instruct was reported with no substitution. This is an acceptable outcome under the S5 honesty rule.",
-      "No em dash or en dash characters found in src, tests, data or the builder report. Only tests/test_spec_supplement.py is new under tests/, and no base file under tests/ was modified.",
-      "Minor notes, not blocking: the Content-Type adds a charset parameter, and 500 INTERNAL_ERROR is an extra error code beyond R4."
+      "R1 to R8 are implemented as modules under src/onto_brain with data/ontology.json and data/seed.json at the repo root; the offline suite passes on re-run (Ran 90 tests, OK), so S1 to S4, S6 and the offline S5 harness branches are satisfied.",
+      "R5/S5: the builder report shows a real live probe (HTTP 403 error code 1010, then 410 model deprecated), names the pinned model @cf/meta/llama-3.1-8b-instruct, substitutes no other model and does not claim S5 passed. NOT RUN with probe evidence is an acceptable outcome under the honesty rule.",
+      "The User-Agent fix in extraction.py is small and serves R5. Its new test tests/test_extraction_user_agent.py is a new file that exercises the real WorkersAIExtractor against the stub gateway. No base-ref test was modified.",
+      "No U+2013 or U+2014 characters were found in src, tests, data or the builder report. The report carries the scenario table, the verbatim Ran line and the S5 probe status, model id and body excerpt.",
+      "Open item for the owner, not an implementation defect: the pinned model is deprecated upstream (410), so the live S5 needs a new pin in the spec, DEFAULT_MODEL and tests/live_s5_check.py."
     ]
   },
   "configured_model": "claude-sonnet-5-5",
