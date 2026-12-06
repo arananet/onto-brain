@@ -1,0 +1,880 @@
+{
+  "work_order_id": "wo-gh-1",
+  "pipeline": "sdlc-default",
+  "title": "Build OntoBrain v1: ontology curated graph memory for agents",
+  "kind": "feature",
+  "steps": [
+    {
+      "station": "intake",
+      "status": "executed",
+      "detail": "Executed by command; outcome: accepted",
+      "duration_ms": 5297.715,
+      "cost": null,
+      "artifacts": [
+        "runs/wo-gh-1/intake.output.md"
+      ],
+      "configured_model": "claude-sonnet-5-5",
+      "executed_model": "claude-sonnet-5-5",
+      "executor": {
+        "kind": "command",
+        "detail": "python3"
+      },
+      "measured_tokens": 2409,
+      "budget": 48000,
+      "budget_action": "sent",
+      "usage": {
+        "input_tokens": 40149,
+        "output_tokens": 356,
+        "cached_input_tokens": 31062,
+        "cache_creation_input_tokens": 9083,
+        "reasoning_tokens": 0,
+        "total_tokens": 40505,
+        "input_tokens_includes_cache": true
+      },
+      "cost_record": {
+        "measured": false,
+        "reason": "no price recorded for model 'claude-sonnet-5-5'"
+      },
+      "attempts": [
+        {
+          "attempt": 1,
+          "status": "succeeded",
+          "runtime": "claude",
+          "configured_model": "claude-sonnet-5-5",
+          "duration_ms": 5229.95,
+          "usage": {
+            "input_tokens": 40149,
+            "output_tokens": 356,
+            "cached_input_tokens": 31062,
+            "cache_creation_input_tokens": 9083,
+            "reasoning_tokens": 0,
+            "total_tokens": 40505,
+            "input_tokens_includes_cache": true
+          },
+          "runtime_cost_estimate_usd": 0.0293817,
+          "turns": 2,
+          "usage_complete": true
+        }
+      ],
+      "usage_complete": true
+    },
+    {
+      "station": "spec-writer",
+      "status": "executed",
+      "detail": "Executed by command; output written to runs/wo-gh-1/spec-writer.output.md",
+      "duration_ms": 64246.665,
+      "cost": null,
+      "artifacts": [
+        "runs/wo-gh-1/spec-writer.output.md"
+      ],
+      "configured_model": "claude-opus-5-5",
+      "executed_model": "claude-opus-5-5",
+      "executor": {
+        "kind": "command",
+        "detail": "python3"
+      },
+      "measured_tokens": 3755,
+      "budget": 48000,
+      "budget_action": "sent",
+      "usage": {
+        "input_tokens": 262804,
+        "output_tokens": 3972,
+        "cached_input_tokens": 223141,
+        "cache_creation_input_tokens": 39647,
+        "reasoning_tokens": 0,
+        "total_tokens": 266776,
+        "input_tokens_includes_cache": true
+      },
+      "cost_record": {
+        "measured": false,
+        "reason": "no price recorded for model 'claude-opus-5-5'"
+      },
+      "attempts": [
+        {
+          "attempt": 1,
+          "status": "succeeded",
+          "runtime": "claude",
+          "configured_model": "claude-opus-5-5",
+          "duration_ms": 64182.946,
+          "usage": {
+            "input_tokens": 262804,
+            "output_tokens": 3972,
+            "cached_input_tokens": 223141,
+            "cache_creation_input_tokens": 39647,
+            "reasoning_tokens": 0,
+            "total_tokens": 266776,
+            "input_tokens_includes_cache": true
+          },
+          "runtime_cost_estimate_usd": 0.3223672,
+          "turns": 8,
+          "usage_complete": true
+        }
+      ],
+      "usage_complete": true
+    },
+    {
+      "station": "test-writer",
+      "status": "executed",
+      "detail": "Executed by command; output written to runs/wo-gh-1/test-writer.output.md",
+      "duration_ms": 210114.465,
+      "cost": null,
+      "artifacts": [
+        "runs/wo-gh-1/test-writer.output.md"
+      ],
+      "configured_model": "claude-opus-5-5",
+      "executed_model": "claude-opus-5-5",
+      "executor": {
+        "kind": "command",
+        "detail": "python3"
+      },
+      "measured_tokens": 2884,
+      "budget": 48000,
+      "budget_action": "sent",
+      "usage": {
+        "input_tokens": 694961,
+        "output_tokens": 12215,
+        "cached_input_tokens": 647976,
+        "cache_creation_input_tokens": 46953,
+        "reasoning_tokens": 0,
+        "total_tokens": 707176,
+        "input_tokens_includes_cache": true
+      },
+      "cost_record": {
+        "measured": false,
+        "reason": "no price recorded for model 'claude-opus-5-5'"
+      },
+      "attempts": [
+        {
+          "attempt": 1,
+          "status": "succeeded",
+          "runtime": "claude",
+          "configured_model": "claude-opus-5-5",
+          "duration_ms": 210049.163,
+          "usage": {
+            "input_tokens": 694961,
+            "output_tokens": 12215,
+            "cached_input_tokens": 647976,
+            "cache_creation_input_tokens": 46953,
+            "reasoning_tokens": 0,
+            "total_tokens": 707176,
+            "input_tokens_includes_cache": true
+          },
+          "runtime_cost_estimate_usd": 0.6087882000000001,
+          "turns": 17,
+          "usage_complete": true
+        }
+      ],
+      "usage_complete": true
+    },
+    {
+      "station": "builder",
+      "status": "executed",
+      "detail": "Executed by command; output written to runs/wo-gh-1/builder.output.md",
+      "duration_ms": 182027.86,
+      "cost": null,
+      "artifacts": [
+        "runs/wo-gh-1/builder.output.md"
+      ],
+      "configured_model": "claude-opus-5-5",
+      "executed_model": "claude-opus-5-5",
+      "executor": {
+        "kind": "command",
+        "detail": "python3"
+      },
+      "measured_tokens": 6513,
+      "budget": 48000,
+      "budget_action": "sent",
+      "usage": {
+        "input_tokens": 846179,
+        "output_tokens": 9977,
+        "cached_input_tokens": 798576,
+        "cache_creation_input_tokens": 47567,
+        "reasoning_tokens": 0,
+        "total_tokens": 856156,
+        "input_tokens_includes_cache": true
+      },
+      "cost_record": {
+        "measured": false,
+        "reason": "no price recorded for model 'claude-opus-5-5'"
+      },
+      "attempts": [
+        {
+          "attempt": 1,
+          "status": "succeeded",
+          "runtime": "claude",
+          "configured_model": "claude-opus-5-5",
+          "duration_ms": 181896.421,
+          "usage": {
+            "input_tokens": 846179,
+            "output_tokens": 9977,
+            "cached_input_tokens": 798576,
+            "cache_creation_input_tokens": 47567,
+            "reasoning_tokens": 0,
+            "total_tokens": 856156,
+            "input_tokens_includes_cache": true
+          },
+          "runtime_cost_estimate_usd": 0.5972342,
+          "turns": 19,
+          "usage_complete": true
+        }
+      ],
+      "usage_complete": true
+    },
+    {
+      "station": "checks-gate",
+      "status": "passed",
+      "detail": "Gate passed: 1 checks, protected paths: pass",
+      "duration_ms": 19389.608,
+      "cost": null,
+      "artifacts": [
+        "runs/wo-gh-1/checks-gate.pre-review.output.md"
+      ],
+      "configured_model": "claude-sonnet-5-5",
+      "executed_model": null,
+      "executor": null,
+      "measured_tokens": 0,
+      "budget": 0,
+      "budget_action": "none",
+      "phase": "pre-review",
+      "commands": [
+        "PYTHONPATH=src:. python3 -m unittest discover -s tests"
+      ],
+      "exit_codes": [
+        0
+      ],
+      "protected_paths": [
+        "tests/",
+        "anvil.json"
+      ],
+      "protected_path_verdict": "pass",
+      "protected_path_findings": [],
+      "gate_verdict": "pass",
+      "artifact_validation": {
+        "passed": true,
+        "report": "runs/wo-gh-1/builder.output.md",
+        "observed": "present",
+        "report_source": "station",
+        "required_literals": [
+          "S1",
+          "S2",
+          "S3",
+          "S4",
+          "S5",
+          "S6",
+          "tests"
+        ],
+        "missing_literals": [],
+        "findings": []
+      }
+    },
+    {
+      "station": "reviewer-spec",
+      "status": "executed",
+      "detail": "Executed by command; output written to runs/wo-gh-1/reviewer-spec.output.md",
+      "duration_ms": 34722.747,
+      "cost": null,
+      "artifacts": [
+        "runs/wo-gh-1/reviewer-spec.output.md"
+      ],
+      "configured_model": "claude-sonnet-5-5",
+      "executed_model": "claude-sonnet-5-5",
+      "executor": {
+        "kind": "command",
+        "detail": "python3"
+      },
+      "measured_tokens": 1959,
+      "budget": 48000,
+      "budget_action": "sent",
+      "usage": {
+        "input_tokens": 63590,
+        "output_tokens": 1298,
+        "cached_input_tokens": 40962,
+        "cache_creation_input_tokens": 22622,
+        "reasoning_tokens": 0,
+        "total_tokens": 64888,
+        "input_tokens_includes_cache": true
+      },
+      "cost_record": {
+        "measured": false,
+        "reason": "no price recorded for model 'claude-sonnet-5-5'"
+      },
+      "attempts": [
+        {
+          "attempt": 1,
+          "status": "succeeded",
+          "runtime": "claude",
+          "configured_model": "claude-sonnet-5-5",
+          "duration_ms": 34598.695,
+          "usage": {
+            "input_tokens": 63590,
+            "output_tokens": 1298,
+            "cached_input_tokens": 40962,
+            "cache_creation_input_tokens": 22622,
+            "reasoning_tokens": 0,
+            "total_tokens": 64888,
+            "input_tokens_includes_cache": true
+          },
+          "runtime_cost_estimate_usd": 0.07364319999999999,
+          "turns": 3,
+          "usage_complete": true
+        }
+      ],
+      "usage_complete": true
+    },
+    {
+      "station": "reviewer-security",
+      "status": "executed",
+      "detail": "Executed by command; output written to runs/wo-gh-1/reviewer-security.output.md",
+      "duration_ms": 16410.369,
+      "cost": null,
+      "artifacts": [
+        "runs/wo-gh-1/reviewer-security.output.md"
+      ],
+      "configured_model": "claude-sonnet-5-5",
+      "executed_model": "claude-sonnet-5-5",
+      "executor": {
+        "kind": "command",
+        "detail": "python3"
+      },
+      "measured_tokens": 2878,
+      "budget": 48000,
+      "budget_action": "sent",
+      "usage": {
+        "input_tokens": 97140,
+        "output_tokens": 1747,
+        "cached_input_tokens": 82530,
+        "cache_creation_input_tokens": 14602,
+        "reasoning_tokens": 0,
+        "total_tokens": 98887,
+        "input_tokens_includes_cache": true
+      },
+      "cost_record": {
+        "measured": false,
+        "reason": "no price recorded for model 'claude-sonnet-5-5'"
+      },
+      "attempts": [
+        {
+          "attempt": 1,
+          "status": "succeeded",
+          "runtime": "claude",
+          "configured_model": "claude-sonnet-5-5",
+          "duration_ms": 16346.009,
+          "usage": {
+            "input_tokens": 97140,
+            "output_tokens": 1747,
+            "cached_input_tokens": 82530,
+            "cache_creation_input_tokens": 14602,
+            "reasoning_tokens": 0,
+            "total_tokens": 98887,
+            "input_tokens_includes_cache": true
+          },
+          "runtime_cost_estimate_usd": 0.062244,
+          "turns": 4,
+          "usage_complete": true
+        }
+      ],
+      "usage_complete": true
+    },
+    {
+      "station": "reviewer-tests",
+      "status": "executed",
+      "detail": "Executed by command; output written to runs/wo-gh-1/reviewer-tests.output.md",
+      "duration_ms": 37677.351,
+      "cost": null,
+      "artifacts": [
+        "runs/wo-gh-1/reviewer-tests.output.md"
+      ],
+      "configured_model": "claude-sonnet-5-5",
+      "executed_model": "claude-sonnet-5-5",
+      "executor": {
+        "kind": "command",
+        "detail": "python3"
+      },
+      "measured_tokens": 2957,
+      "budget": 48000,
+      "budget_action": "sent",
+      "usage": {
+        "input_tokens": 89767,
+        "output_tokens": 1450,
+        "cached_input_tokens": 77984,
+        "cache_creation_input_tokens": 11775,
+        "reasoning_tokens": 0,
+        "total_tokens": 91217,
+        "input_tokens_includes_cache": true
+      },
+      "cost_record": {
+        "measured": false,
+        "reason": "no price recorded for model 'claude-sonnet-5-5'"
+      },
+      "attempts": [
+        {
+          "attempt": 1,
+          "status": "succeeded",
+          "runtime": "claude",
+          "configured_model": "claude-sonnet-5-5",
+          "duration_ms": 37613.204,
+          "usage": {
+            "input_tokens": 89767,
+            "output_tokens": 1450,
+            "cached_input_tokens": 77984,
+            "cache_creation_input_tokens": 11775,
+            "reasoning_tokens": 0,
+            "total_tokens": 91217,
+            "input_tokens_includes_cache": true
+          },
+          "runtime_cost_estimate_usd": 0.0517519,
+          "turns": 4,
+          "usage_complete": true
+        }
+      ],
+      "usage_complete": true
+    },
+    {
+      "station": "reviewer-architecture",
+      "status": "executed",
+      "detail": "Executed by command; output written to runs/wo-gh-1/reviewer-architecture.output.md",
+      "duration_ms": 12881.123,
+      "cost": null,
+      "artifacts": [
+        "runs/wo-gh-1/reviewer-architecture.output.md"
+      ],
+      "configured_model": "claude-sonnet-5-5",
+      "executed_model": "claude-sonnet-5-5",
+      "executor": {
+        "kind": "command",
+        "detail": "python3"
+      },
+      "measured_tokens": 2972,
+      "budget": 48000,
+      "budget_action": "sent",
+      "usage": {
+        "input_tokens": 89033,
+        "output_tokens": 1281,
+        "cached_input_tokens": 77351,
+        "cache_creation_input_tokens": 11674,
+        "reasoning_tokens": 0,
+        "total_tokens": 90314,
+        "input_tokens_includes_cache": true
+      },
+      "cost_record": {
+        "measured": false,
+        "reason": "no price recorded for model 'claude-sonnet-5-5'"
+      },
+      "attempts": [
+        {
+          "attempt": 1,
+          "status": "succeeded",
+          "runtime": "claude",
+          "configured_model": "claude-sonnet-5-5",
+          "duration_ms": 12817.096,
+          "usage": {
+            "input_tokens": 89033,
+            "output_tokens": 1281,
+            "cached_input_tokens": 77351,
+            "cache_creation_input_tokens": 11674,
+            "reasoning_tokens": 0,
+            "total_tokens": 90314,
+            "input_tokens_includes_cache": true
+          },
+          "runtime_cost_estimate_usd": 0.0497461,
+          "turns": 4,
+          "usage_complete": true
+        }
+      ],
+      "usage_complete": true
+    },
+    {
+      "station": "reviewer-design",
+      "status": "executed",
+      "detail": "Executed by command; output written to runs/wo-gh-1/reviewer-design.output.md",
+      "duration_ms": 10977.044,
+      "cost": null,
+      "artifacts": [
+        "runs/wo-gh-1/reviewer-design.output.md"
+      ],
+      "configured_model": "openai/gpt-6.1-sol",
+      "executed_model": "openai/gpt-6.1-sol",
+      "executor": {
+        "kind": "command",
+        "detail": "python3"
+      },
+      "measured_tokens": 12694,
+      "budget": 48000,
+      "budget_action": "sent",
+      "usage": {
+        "input_tokens": 69534,
+        "output_tokens": 475,
+        "cached_input_tokens": 45292,
+        "cache_creation_input_tokens": 0,
+        "reasoning_tokens": 39,
+        "total_tokens": 70009,
+        "input_tokens_includes_cache": true
+      },
+      "cost_record": {
+        "measured": false,
+        "reason": "no price recorded for model 'openai/gpt-6.1-sol'"
+      },
+      "attempts": [
+        {
+          "attempt": 1,
+          "status": "succeeded",
+          "runtime": "codex",
+          "configured_model": "openai/gpt-6.1-sol",
+          "duration_ms": 10893.209,
+          "usage": {
+            "input_tokens": 69534,
+            "output_tokens": 475,
+            "cached_input_tokens": 45292,
+            "cache_creation_input_tokens": 0,
+            "reasoning_tokens": 39,
+            "total_tokens": 70009,
+            "input_tokens_includes_cache": true
+          },
+          "runtime_cost_estimate_usd": null,
+          "turns": 1,
+          "usage_complete": true
+        }
+      ],
+      "usage_complete": true
+    },
+    {
+      "station": "reviewer-ux",
+      "status": "routed_out",
+      "detail": "Routed out: Routed out: no UI surface",
+      "duration_ms": 1.24,
+      "cost": null,
+      "artifacts": [
+        "runs/wo-gh-1/reviewer-ux.packet.md"
+      ],
+      "configured_model": "openai/gpt-6.1-sol",
+      "executed_model": null,
+      "executor": null,
+      "measured_tokens": 0,
+      "budget": 0,
+      "budget_action": "none"
+    },
+    {
+      "station": "approver",
+      "status": "completed",
+      "detail": "Approver verdict: approved",
+      "duration_ms": 0.041,
+      "cost": null,
+      "artifacts": [
+        "runs/wo-gh-1/report.json"
+      ],
+      "configured_model": "claude-sonnet-5-5",
+      "executed_model": null,
+      "executor": null,
+      "measured_tokens": 0,
+      "budget": 0,
+      "budget_action": "none"
+    },
+    {
+      "station": "triage-human",
+      "status": "completed",
+      "detail": "Human review: required",
+      "duration_ms": 0.014,
+      "cost": null,
+      "artifacts": [],
+      "configured_model": "claude-sonnet-5-5",
+      "executed_model": null,
+      "executor": null,
+      "measured_tokens": 0,
+      "budget": 0,
+      "budget_action": "none"
+    },
+    {
+      "station": "deployer",
+      "status": "packet_ready",
+      "detail": "Packet written to runs/wo-gh-1/deployer.packet.md",
+      "duration_ms": 0.577,
+      "cost": null,
+      "artifacts": [
+        "runs/wo-gh-1/deployer.packet.md"
+      ],
+      "configured_model": "claude-sonnet-5-5",
+      "executed_model": null,
+      "executor": null,
+      "measured_tokens": 1942,
+      "budget": 48000,
+      "budget_action": "sent"
+    },
+    {
+      "station": "observer",
+      "status": "executed",
+      "detail": "Executed by command; output written to runs/wo-gh-1/observer.output.md",
+      "duration_ms": 12065.837,
+      "cost": null,
+      "artifacts": [
+        "runs/wo-gh-1/observer.output.md"
+      ],
+      "configured_model": "claude-sonnet-5-5",
+      "executed_model": "claude-sonnet-5-5",
+      "executor": {
+        "kind": "command",
+        "detail": "python3"
+      },
+      "measured_tokens": 1949,
+      "budget": 48000,
+      "budget_action": "sent",
+      "usage": {
+        "input_tokens": 86238,
+        "output_tokens": 957,
+        "cached_input_tokens": 75536,
+        "cache_creation_input_tokens": 10694,
+        "reasoning_tokens": 0,
+        "total_tokens": 87195,
+        "input_tokens_includes_cache": true
+      },
+      "cost_record": {
+        "measured": false,
+        "reason": "no price recorded for model 'claude-sonnet-5-5'"
+      },
+      "attempts": [
+        {
+          "attempt": 1,
+          "status": "succeeded",
+          "runtime": "claude",
+          "configured_model": "claude-sonnet-5-5",
+          "duration_ms": 12003.002,
+          "usage": {
+            "input_tokens": 86238,
+            "output_tokens": 957,
+            "cached_input_tokens": 75536,
+            "cache_creation_input_tokens": 10694,
+            "reasoning_tokens": 0,
+            "total_tokens": 87195,
+            "input_tokens_includes_cache": true
+          },
+          "runtime_cost_estimate_usd": 0.0438746,
+          "turns": 4,
+          "usage_complete": true
+        }
+      ],
+      "usage_complete": true
+    }
+  ],
+  "verdict": "approved",
+  "human_required": true,
+  "max_loopbacks": 2,
+  "loopbacks": 0,
+  "deployment_status": null,
+  "verify_results": [],
+  "risk_hints": [
+    "secrets"
+  ],
+  "decision": {
+    "approver": {
+      "reviews_counted": [
+        {
+          "station": "reviewer-spec",
+          "verdict": "pass"
+        },
+        {
+          "station": "reviewer-security",
+          "verdict": "pass"
+        },
+        {
+          "station": "reviewer-tests",
+          "verdict": "pass"
+        },
+        {
+          "station": "reviewer-architecture",
+          "verdict": "pass"
+        },
+        {
+          "station": "reviewer-design",
+          "verdict": "pass"
+        }
+      ],
+      "reviews_expected": [
+        "reviewer-spec",
+        "reviewer-security",
+        "reviewer-tests",
+        "reviewer-architecture",
+        "reviewer-design"
+      ],
+      "rule": "All counted reviews passed. (Expected 5 reviews after routing.)",
+      "reviews_uncounted": []
+    },
+    "human_gate": {
+      "required": true,
+      "rule": "Verdict approved, but the work order carries the risk hint 'secrets', so a human is required.",
+      "hints_matched": [
+        "secrets"
+      ]
+    }
+  },
+  "warnings": [],
+  "astra_measured_tokens_total": 19207,
+  "base_ref": "4ebe606ff48f9a81c69d75c5736c30599eb477f1",
+  "evidence": [],
+  "cost": {
+    "total": 0,
+    "measured_steps": 0,
+    "unmeasured_steps": 10
+  },
+  "practices": {
+    "resolved": {
+      "intake": [],
+      "spec-writer": [],
+      "test-writer": [],
+      "builder": [],
+      "checks-gate": [],
+      "reviewer-spec": [],
+      "reviewer-security": [],
+      "reviewer-tests": [],
+      "reviewer-architecture": [],
+      "reviewer-design": [],
+      "reviewer-ux": [],
+      "approver": [],
+      "triage-human": [],
+      "deployer": [],
+      "observer": []
+    },
+    "excluded_topics": [],
+    "active_count": 0
+  },
+  "skills": {
+    "resolved": {
+      "intake": [],
+      "spec-writer": [
+        "architecture-fundamentals",
+        "spec-writing"
+      ],
+      "test-writer": [
+        "test-design"
+      ],
+      "builder": [
+        "architecture-fundamentals",
+        "implementation-craft",
+        "security-baseline"
+      ],
+      "checks-gate": [],
+      "reviewer-spec": [],
+      "reviewer-security": [
+        "security-baseline"
+      ],
+      "reviewer-tests": [
+        "test-design"
+      ],
+      "reviewer-architecture": [
+        "architecture-fundamentals"
+      ],
+      "reviewer-design": [],
+      "reviewer-ux": [],
+      "approver": [],
+      "triage-human": [],
+      "deployer": [],
+      "observer": []
+    },
+    "disabled": [],
+    "catalog_count": 13,
+    "signals": {
+      "surfaces": [
+        "api",
+        "content",
+        "data",
+        "security"
+      ],
+      "product_types": [],
+      "kinds": [
+        "feature"
+      ]
+    }
+  },
+  "token_usage": {
+    "input_tokens": 2339395,
+    "output_tokens": 33728,
+    "cached_input_tokens": 2100410,
+    "cache_creation_input_tokens": 214617,
+    "reasoning_tokens": 39,
+    "total_tokens": 2373123,
+    "measured_calls": 10,
+    "unmeasured_calls": 0,
+    "calls": 10,
+    "retries": 0,
+    "complete": true,
+    "by_station": {
+      "intake": {
+        "calls": 1,
+        "measured_calls": 1,
+        "total_tokens": 40505
+      },
+      "spec-writer": {
+        "calls": 1,
+        "measured_calls": 1,
+        "total_tokens": 266776
+      },
+      "test-writer": {
+        "calls": 1,
+        "measured_calls": 1,
+        "total_tokens": 707176
+      },
+      "builder": {
+        "calls": 1,
+        "measured_calls": 1,
+        "total_tokens": 856156
+      },
+      "reviewer-spec": {
+        "calls": 1,
+        "measured_calls": 1,
+        "total_tokens": 64888
+      },
+      "reviewer-security": {
+        "calls": 1,
+        "measured_calls": 1,
+        "total_tokens": 98887
+      },
+      "reviewer-tests": {
+        "calls": 1,
+        "measured_calls": 1,
+        "total_tokens": 91217
+      },
+      "reviewer-architecture": {
+        "calls": 1,
+        "measured_calls": 1,
+        "total_tokens": 90314
+      },
+      "reviewer-design": {
+        "calls": 1,
+        "measured_calls": 1,
+        "total_tokens": 70009
+      },
+      "observer": {
+        "calls": 1,
+        "measured_calls": 1,
+        "total_tokens": 87195
+      }
+    },
+    "by_model": {
+      "claude-sonnet-5-5": {
+        "calls": 6,
+        "measured_calls": 6,
+        "total_tokens": 473006
+      },
+      "claude-opus-5-5": {
+        "calls": 3,
+        "measured_calls": 3,
+        "total_tokens": 1830108
+      },
+      "openai/gpt-6.1-sol": {
+        "calls": 1,
+        "measured_calls": 1,
+        "total_tokens": 70009
+      }
+    }
+  },
+  "efficiency": {
+    "limits": {
+      "max_packet_tokens": 48000,
+      "max_runtime_turns": 40,
+      "tool_output_tokens": 2000,
+      "max_agent_calls": 16,
+      "max_run_tokens": 4000000,
+      "require_usage": false
+    },
+    "stopped": false
+  },
+  "run_id": "52ca8da17d174e49b02b59446cab4178"
+}
