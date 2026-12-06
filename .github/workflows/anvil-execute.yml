@@ -1,7 +1,7 @@
 name: anvil-execute
 
-# Execute mode run of the ANVIL line for one known work order (issue 1,
-# OntoBrain v1). Mirrors the proven external project shape (foryou-lab r3)
+# Execute mode run of the ANVIL line for one known work order (wo-gh-2,
+# S5 live extraction re-pin). Mirrors the proven external project shape (foryou-lab r3)
 # with the current factory wiring: the factory is checked out at
 # .anvil-factory, pinned to 93ae03fc, as the runner spine only, while the
 # stations execute from this project's root through this project's own
@@ -102,7 +102,7 @@ jobs:
         run: |
           PYTHONPATH=.anvil-factory python3 -m anvil.cli run . \
             --pipeline .anvil-factory/pipelines/sdlc-default.json \
-            --work-order work-orders/issue-1.json \
+            --work-order work_orders/wo-gh-2.json \
             --execute
 
       - name: Commit the run evidence and the station change back to the branch
