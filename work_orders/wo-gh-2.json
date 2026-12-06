@@ -10,7 +10,7 @@
   "status": "new",
   "spec_path": ".openspec/specs/onto-brain-s5-repin/spec.md",
   "evidence_images": [],
-  "pinned_model": null,
+  "pinned_model": "@cf/meta/llama-3.2-3b-instruct",
   "risk": "high",
   "surfaces": [
     "api",
