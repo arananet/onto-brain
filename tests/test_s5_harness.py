@@ -21,7 +21,7 @@ import unittest
 from ob_helpers import REPO, TESTS_DIR, need
 from stub_gateway import StubGateway
 
-PINNED = "@cf/meta/llama-3.1-8b-instruct"
+PINNED = "@cf/meta/llama-3.2-3b-instruct"
 TOKEN = "s5-harness-token-7c3e"
 CHECK = TESTS_DIR / "live_s5_check.py"
 EXPECTED_PROBE = {"model": PINNED, "messages": [{"role": "user", "content": "Reply with the word ok."}],
