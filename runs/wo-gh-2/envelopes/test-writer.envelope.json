@@ -1,0 +1,33 @@
+{
+  "schema": "anvil/envelope@1",
+  "from_station": "test-writer",
+  "to_station": "builder",
+  "work_order_id": "wo-gh-2",
+  "artifact_path": "runs/wo-gh-2/test-writer.output.md",
+  "status": "executed",
+  "created_at": "2026-12-07T03:44:27.426772+00:00",
+  "usage": {
+    "input_tokens": 181198,
+    "output_tokens": 5128,
+    "cached_input_tokens": 158558,
+    "cache_creation_input_tokens": 22628,
+    "reasoning_tokens": 0,
+    "total_tokens": 186326,
+    "input_tokens_includes_cache": true
+  },
+  "tokens": {
+    "input_tokens": 181198,
+    "output_tokens": 5128,
+    "cached_input_tokens": 158558,
+    "cache_creation_input_tokens": 22628,
+    "reasoning_tokens": 0,
+    "total_tokens": 186326,
+    "input_tokens_includes_cache": true
+  },
+  "configured_model": "claude-opus-5-5",
+  "executor": {
+    "kind": "command",
+    "detail": "python3"
+  },
+  "executed_model": "claude-opus-5-5"
+}

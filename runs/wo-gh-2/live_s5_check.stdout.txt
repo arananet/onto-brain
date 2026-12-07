@@ -1,0 +1,45 @@
+pinned model: @cf/meta/llama-3.2-3b-instruct
+probe HTTP status: 200
+---
+text: Lena Ortiz is a member of the Data Platform team and works on Project Kestrel.
+server status: 200
+answer model: @cf/meta/llama-3.2-3b-instruct
+extraction_error: None
+raw extraction: [
+  {
+    "subject": "Lena Ortiz",
+    "relation": "member_of",
+    "object": "Data Platform team",
+    "subject_type": "Person",
+    "object_type": "Team"
+  },
+  {
+    "subject": "Lena Ortiz",
+    "relation": "works_on",
+    "object": "Project Kestrel",
+    "subject_type": "Person",
+    "object_type": "Project"
+  }
+]
+expected triples: [('Lena Ortiz', 'member_of', 'Data Platform'), ('Lena Ortiz', 'works_on', 'Project Kestrel')]
+extracted triples: [('Lena Ortiz', 'member_of', 'Data Platform team'), ('Lena Ortiz', 'works_on', 'Project Kestrel')]
+triple Lena Ortiz (Person) member_of Data Platform team (Team): M-0015 accepted 
+triple Lena Ortiz (Person) works_on Project Kestrel (Project): M-0016 accepted 
+---
+text: Project Kestrel reports to Lena Ortiz.
+server status: 200
+answer model: @cf/meta/llama-3.2-3b-instruct
+extraction_error: None
+raw extraction: [
+  {
+    "subject": "Lena Ortiz",
+    "relation": "reports_to",
+    "object": "Project Kestrel",
+    "subject_type": "Person",
+    "object_type": "Project"
+  }
+]
+expected triples: [('Project Kestrel', 'reports_to', 'Lena Ortiz')]
+extracted triples: [('Lena Ortiz', 'reports_to', 'Project Kestrel')]
+triple Lena Ortiz (Person) reports_to Project Kestrel (Project): M-0018 quarantined_violation RELATION_NOT_ALLOWED
+S5 RUN

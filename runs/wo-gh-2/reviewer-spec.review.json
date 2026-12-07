@@ -1,0 +1,14 @@
+{
+  "station": "reviewer-spec",
+  "verdict": "pass",
+  "findings": [
+    "AR1/AS1 met: git diff 3124c81 -- src/onto_brain/extraction.py shows exactly one removed and one added line, the DEFAULT_MODEL assignment, now \"@cf/meta/llama-3.2-3b-instruct\".",
+    "AR2/AR3/AR4/AS2 met: tests/live_s5_check.py has PINNED = \"@cf/meta/llama-3.2-3b-instruct\", USER_AGENT = \"onto-brain/1\" and req.add_header(\"User-Agent\", USER_AGENT); git diff 3124c81 --stat -- tests is empty, so no protected test file was touched.",
+    "AR5/AS3 met: I reran the offline suite with the four variables unset. It ended with 'Ran 90 tests' and OK, so the count is not below the 90 at the base ref.",
+    "AR6/AS4 met: the builder report shows one live run with the pinned model only, probe status 200, answer model equal to the pin, and S5 RUN. The raw extraction and per triple outcomes (accepted, accepted, quarantined RELATION_NOT_ALLOWED) are reported as observed, including the 'Data Platform team' naming and the swapped subject and object. The stdout file in runs/wo-gh-2 ends with 'S5 RUN'. I did not rerun the live call, so I have not independently confirmed it.",
+    "AR7/AS5 met: the report has one S5 line marked RUN, the verbatim 'Ran 90 tests' line plus OK, the pinned model id, the probe status, and the literals S5 and tests.",
+    "AR8/AS6: the report states the token grep found no match, and the dash scan of this run's files (runs/wo-gh-2, spec, source) found no em or en dash. I did not have the token value, so I could not rerun the token grep.",
+    "Non-blocking: the working tree work_orders/wo-gh-2.json lost its pinned_model field (the intake rewrite replaced it with intake_outcome). The builder disclosed this and the spec lists it as an owner open item. It is outside the allowed write set, but the owner should restore the field before the gate.",
+    "Non-blocking: brain/worklog.md was not updated. It is optional run bookkeeping in the allowed write set, not a spec requirement."
+  ]
+}

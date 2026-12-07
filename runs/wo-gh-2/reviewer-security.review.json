@@ -1,0 +1,10 @@
+{
+  "station": "reviewer-security",
+  "verdict": "pass",
+  "findings": [
+    "Secrets: the CF_AIG_TOKEN value was present in this environment and a recursive grep -rlF over the working tree (excluding .git) matched no file, so runs/wo-gh-2 artifacts and the tree are clean. The token is read from the environment at call time and sent only in the cf-aig-authorization header. tests/live_s5_check.py redacts it from probe bodies, exceptions and raw output, and checks the store for it.",
+    "Attack surface: the production diff is one line (DEFAULT_MODEL changed to @cf/meta/llama-3.2-3b-instruct). It adds no endpoint, file write, dependency or permission, and the outbound route is unchanged. Python standard library only. The model id is a constant and untrusted input does not select it.",
+    "tests/live_s5_check.py has no uncommitted change in git status, and the fixed User-Agent onto-brain/1 is a non-sensitive constant. The live check fails closed: a missing token or base, a non-200 probe, or a mismatched answering model gives NOT RUN or INVALID, never a silent pass. It does not substitute models.",
+    "Model output stays untrusted: live triples pass through the ontology path, and a RELATION_NOT_ALLOWED triple was quarantined rather than accepted. Hygiene note, not blocking: the working copy of work_orders/wo-gh-2.json lost its pinned_model field. This is a provenance and process gap, not a security defect, and the owner should restore it."
+  ]
+}

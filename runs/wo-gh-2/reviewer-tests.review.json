@@ -1,0 +1,13 @@
+{
+  "station": "reviewer-tests",
+  "verdict": "pass",
+  "findings": [
+    "Suite reproduces on the final tree: PYTHONPATH=src:. python3 -m unittest discover -s tests ends 'Ran 90 tests in 20.354s' then 'OK'. The count is not below the 90-test baseline (AR5, AS3), and it matches the builder report line.",
+    "Fail-first is documented: the test-writer recorded the base ref result as 90 tests with FAILED (failures=5). Each of the five tests failed on a model id mismatch (3.1-8b vs 3.2-3b), not on an import error. They now pass after the one-line DEFAULT_MODEL change, so the existing tests can fail when the pin is wrong.",
+    "The tests are real and mapped to the spec. S7 b is covered by test_S7b_request_shape_route_auth_model_and_prompt. S5 b and S5 d are covered by the test_s5_harness tests, which run the real live_s5_check.py against a local stub. The S5 c NOT RUN branches are covered by test_layout and test_s5_harness. No test was added, edited, deleted or skipped, which the spec requires. git diff 3124c81 --stat -- tests/ is empty, so AR4 holds.",
+    "Live S5 evidence is real and consistent. runs/wo-gh-2/live_s5_check.stdout.txt ends with 'S5 RUN'. The report shows probe status 200, the pinned id @cf/meta/llama-3.2-3b-instruct, the raw extraction and per-triple outcomes (accepted, accepted, quarantined_violation RELATION_NOT_ALLOWED). It shows no model substitution. PINNED and the User-Agent header are present in tests/live_s5_check.py (lines 23 and 50), unchanged from the base ref. No dash characters were found in runs/wo-gh-2, src, tests or the spec dir.",
+    "Known gap, accepted: no offline test asserts the probe User-Agent (AR3). The spec forbids new tests, and the test-writer recorded this gap and recommended a follow-up order. It is verified only by the AS2 grep, so it is not a blocker.",
+    "Process note, not a test defect: the working tree copy of work_orders/wo-gh-2.json lost its pinned_model field (the intake rewrite replaced it with intake_outcome). The builder disclosed this and took the value from the base ref and the spec. The owner should restore the field, because the checks gate's required_literals and the 'pinned_model field' wording depend on it.",
+    "The builder report has one line that pairs S5 with RUN ('S5: RUN ...') and contains the 'Ran 90 tests' line, so the AR7 literals are satisfied. The token value appears nowhere in the repo, because the token is unset in this environment and the stdout contains no token."
+  ]
+}
