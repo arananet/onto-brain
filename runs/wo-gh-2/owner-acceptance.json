@@ -1,0 +1,14 @@
+{
+  "work_order_id": "wo-gh-2",
+  "issue": 2,
+  "decision": "approved",
+  "decided_by": "owner (Eduardo Arana)",
+  "decided_at": "2026-12-07",
+  "basis": "Re-fire run 47744029500 green end to end: scenario S5 RUN live with the pinned model @cf/meta/llama-3.2-3b-instruct (probe HTTP 200, answering model matched the pin on both texts; per-triple outcomes in runs/wo-gh-2/builder.output.md), offline suite 90 tests OK, checks gate passed, run evidence committed to the branch (head 6e81c27dc3). Line verdict was changes_requested, driven only by reviewer-architecture (spec, security, tests and design reviewers passed); the owner approved the merge as-is with both architecture items disclosed: (a) the working tree copy of work_orders/wo-gh-2.json lost its pinned_model field when intake rewrote it (the pin value is confirmed at the base ref, in work-orders/issue-2.json and in the spec), and (b) no decision record exists yet for the re-pin (brain/decisions absent, brain/worklog.md not updated). Owner decisions behind this run: model pick @cf/meta/llama-3.2-3b-instruct (2026-12-06, verified live through arananet-ai-gateway) and D1 (2026-12-06: the four protected-test literals updated to the new id), applied by the operator as run-base commit 3124c81614.",
+  "scope_approved": [
+    "merge anvil/run-onto-brain into main",
+    "close issue 2 as completed",
+    "make the repository public after the merge"
+  ],
+  "merge_commit": "83fd5b4f3063c43e0ed2ff809a39a2079e8e510e"
+}
