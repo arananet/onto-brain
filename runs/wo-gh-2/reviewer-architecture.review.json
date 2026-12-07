@@ -1,0 +1,12 @@
+{
+  "station": "reviewer-architecture",
+  "verdict": "changes_requested",
+  "findings": [
+    "The source change is minimal and fits the structure: only DEFAULT_MODEL in src/onto_brain/extraction.py changes (llama-3.1-8b-instruct to llama-3.2-3b-instruct). The extractor env override (ONTOBRAIN_EXTRACTOR_MODEL) and the User-Agent header stay at the extraction edge, and the domain and ontology path is untouched. No new dependency, stdlib only.",
+    "work_orders/wo-gh-2.json is modified in the working tree: the pinned_model field is removed and an intake_outcome block is added. The work order says the model id comes from the pinned_model field, and the report requires that field as evidence. This is a second source of truth problem, since the model id now lives only in code and the spec, not in the order. Restore pinned_model in the work order or record the owner decision explicitly. The builder flagged this as an open item and it is still unresolved.",
+    "Duplicated constants: USER_AGENT (onto-brain/1) is defined separately in src/onto_brain/extraction.py:22 and tests/live_s5_check.py:24, and the model pin is duplicated as PINNED in the check. The work order mandates the PINNED copy and forbids other test edits, so this is acceptable here, but nothing offline guards drift between the two. Nit: consider importing the constants from onto_brain.extraction in a later order.",
+    "Decision record gap: brain/decisions does not exist, and the re-pin amends the R5 model pin and scenario S5 of the onto-brain spec. The amendment is captured only in .openspec/specs/onto-brain-s5-repin/spec.md. Add a short decision record or worklog entry (context, decision, consequence: a 3B model gives lower extraction quality) where the project keeps decisions. The builder noted brain/worklog.md was not updated.",
+    "Trade-off to record: the live S5 run showed the pinned 3B model swapping subject and object and renaming an entity. The ontology path quarantined the swap (RELATION_NOT_ALLOWED), so the fail-closed design held. This supports the architecture, and the report states the behaviour honestly without substituting a model.",
+    "AR3 (probe User-Agent) has no offline test. This is spec-sanctioned, since no new tests are allowed, and is covered by the live probe returning 200. Not blocking."
+  ]
+}

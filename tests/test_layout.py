@@ -81,7 +81,7 @@ class S5HarnessOfflineTest(unittest.TestCase):
         self.assertEqual(proc.returncode, 0, proc.stdout + proc.stderr)
         self.assertIn("NOT RUN", proc.stdout)
         self.assertIn("CF_AIG_TOKEN", proc.stdout)
-        self.assertIn("@cf/meta/llama-3.1-8b-instruct", proc.stdout)
+        self.assertIn("@cf/meta/llama-3.2-3b-instruct", proc.stdout)
 
     def test_S5c_non_200_probe_reports_status_and_excerpt_without_token(self):
         token = "s5-offline-token-91d2"
@@ -93,5 +93,5 @@ class S5HarnessOfflineTest(unittest.TestCase):
         self.assertIn("NOT RUN", proc.stdout)
         self.assertIn("stub failure", proc.stdout)
         self.assertNotIn(token, proc.stdout + proc.stderr)
-        self.assertEqual(stub.requests[0]["body"]["model"], "@cf/meta/llama-3.1-8b-instruct")
+        self.assertEqual(stub.requests[0]["body"]["model"], "@cf/meta/llama-3.2-3b-instruct")
         self.assertEqual(stub.requests[0]["path"], "/workers-ai/v1/chat/completions")

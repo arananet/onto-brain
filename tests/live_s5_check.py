@@ -20,7 +20,8 @@ TESTS_DIR = Path(__file__).resolve().parent
 REPO = TESTS_DIR.parent
 sys.path.insert(0, str(REPO / "src"))
 
-PINNED = "@cf/meta/llama-3.1-8b-instruct"
+PINNED = "@cf/meta/llama-3.2-3b-instruct"
+USER_AGENT = "onto-brain/1"
 TEXT_1 = "Lena Ortiz is a member of the Data Platform team and works on Project Kestrel."
 TEXT_2 = "Project Kestrel reports to Lena Ortiz."
 EXPECTED_1 = [("Lena Ortiz", "member_of", "Data Platform"), ("Lena Ortiz", "works_on", "Project Kestrel")]
@@ -46,6 +47,7 @@ def post_json(url, body, headers=None, timeout=30):
     data = json.dumps(body).encode("utf-8")
     req = urllib.request.Request(url, data=data, method="POST")
     req.add_header("Content-Type", "application/json")
+    req.add_header("User-Agent", USER_AGENT)
     for k, v in (headers or {}).items():
         req.add_header(k, v)
     try:

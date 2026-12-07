@@ -12,7 +12,7 @@ import urllib.error
 import urllib.request
 from dataclasses import dataclass, field
 
-DEFAULT_MODEL = "@cf/meta/llama-3.1-8b-instruct"
+DEFAULT_MODEL = "@cf/meta/llama-3.2-3b-instruct"
 ROUTE = "/workers-ai/v1/chat/completions"
 TIMEOUT_SECONDS = 30
 CANDIDATE_KEYS = ("subject", "relation", "object", "subject_type", "object_type")

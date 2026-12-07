@@ -7,7 +7,7 @@ from ob_helpers import TempDirCase, counts, env, mid, need, read_store, seed_fac
 from stub_gateway import StubGateway
 
 TOKEN = "test-token-7f3a9c-do-not-store"
-PINNED = "@cf/meta/llama-3.1-8b-instruct"
+PINNED = "@cf/meta/llama-3.2-3b-instruct"
 TYPES = ["Person", "Team", "Project", "Document", "Decision", "Concept"]
 RELATIONS = ["member_of", "reports_to", "works_on", "owns", "authored", "about"]
 VALID = [

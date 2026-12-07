@@ -1,0 +1,36 @@
+{
+  "schema": "anvil/usage@1",
+  "attempts": [
+    {
+      "attempt": 1,
+      "status": "succeeded",
+      "runtime": "claude",
+      "configured_model": "claude-sonnet-5-5",
+      "duration_ms": 15054.027,
+      "usage": {
+        "input_tokens": 99872,
+        "output_tokens": 1575,
+        "cached_input_tokens": 85510,
+        "cache_creation_input_tokens": 14354,
+        "reasoning_tokens": 0,
+        "total_tokens": 101447,
+        "input_tokens_includes_cache": true
+      },
+      "runtime_cost_estimate_usd": 0.06020199999999999,
+      "turns": 4,
+      "usage_complete": true
+    }
+  ],
+  "usage": {
+    "input_tokens": 99872,
+    "output_tokens": 1575,
+    "cached_input_tokens": 85510,
+    "cache_creation_input_tokens": 14354,
+    "reasoning_tokens": 0,
+    "total_tokens": 101447,
+    "input_tokens_includes_cache": true
+  },
+  "measured_attempts": 1,
+  "unmeasured_attempts": 0,
+  "complete": true
+}
